@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Chipher.ViewModels;
 
 namespace Chipher;
 
@@ -17,9 +18,14 @@ namespace Chipher;
 public partial class MainWindow : Window
 {
     
+    private readonly MainViewModel _vm;
+    
     public MainWindow()
     {
         InitializeComponent();
+        _vm = new MainViewModel();
+        DataContext = _vm;
+        _vm.CurrentPage = new SettingsViewModel();
     }
 
     private void CloseWindow(object sender, RoutedEventArgs e)

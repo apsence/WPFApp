@@ -1,0 +1,28 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <!-- Базовые цвета -->
+    <Color x:Key="NeutralHoverColor">#3F3F3F</Color>
+    <Color x:Key="NeutralPressedColor">#2A2A2A</Color>
+
+    <!-- Опасные (danger) цвета -->
+    <Color x:Key="DangerHoverColor">#E81123</Color>
+    <Color x:Key="DangerPressedColor">#A80000</Color>
+    
+    <!-- ═══ Окно ═══ -->
+    <SolidColorBrush x:Key="TitleBarBrush"      Color="#171717"/>
+    <SolidColorBrush x:Key="SidebarBrush"       Color="#1E1E1E"/>
+    <SolidColorBrush x:Key="ContentBrush"       Color="#252525"/>
+    <SolidColorBrush x:Key="ContentWindowBrush" Color="#2D2D2D"/>
+
+    <!-- Обводка окна и разделитель — сейчас одинаковые (#3F3F3F) -->
+    <SolidColorBrush x:Key="WindowBorderBrush"  Color="#3F3F3F"/>
+    <SolidColorBrush x:Key="DividerBrush"       Color="#3F3F3F"/>
+
+    <!-- Дефолтные кисти (их переопределяют стили) -->
+    <SolidColorBrush x:Key="ButtonHoverBackground"
+                     Color="{StaticResource NeutralHoverColor}"/>
+    <SolidColorBrush x:Key="ButtonPressedBackground"
+                     Color="{StaticResource NeutralPressedColor}"/>
+    
+</ResourceDictionary>
