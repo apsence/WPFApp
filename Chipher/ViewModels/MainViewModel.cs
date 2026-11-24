@@ -5,22 +5,13 @@ namespace Chipher.ViewModels;
 
 public sealed class MainViewModel : ViewModelBase
 {
-    
-    private PageViewModel _currentPage;
-    public PageViewModel CurrentPage
-    {
-        get => _currentPage;
-        set => SetProperty(ref _currentPage, value);
-    }
-    
-    private readonly EncryptViewModel _encrypt = new();
     private readonly DecryptViewModel _decrypt = new();
+
+    private readonly EncryptViewModel _encrypt = new();
     private readonly SettingsViewModel _settings = new();
 
-    public ICommand ShowEncryptCommand { get; }
-    public ICommand ShowDecryptCommand { get; }
-    public ICommand ShowSettingsCommand { get; }
-    
+    private PageViewModel _currentPage;
+
     public MainViewModel()
     {
         ShowEncryptCommand = new RelayCommand(() => CurrentPage = _encrypt);
@@ -28,5 +19,14 @@ public sealed class MainViewModel : ViewModelBase
         ShowSettingsCommand = new RelayCommand(() => CurrentPage = _settings);
         CurrentPage = _encrypt;
     }
-    
+
+    public PageViewModel CurrentPage
+    {
+        get => _currentPage;
+        set => SetProperty(ref _currentPage, value);
+    }
+
+    public ICommand ShowEncryptCommand { get; }
+    public ICommand ShowDecryptCommand { get; }
+    public ICommand ShowSettingsCommand { get; }
 }

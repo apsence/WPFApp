@@ -1,0 +1,119 @@
+# ============================================
+#  .gitignore для WPF / .NET проекта (Chipher)
+#  Сгенерировано на основе VisualStudio.gitignore
+# ============================================
+
+# --- Пользовательские файлы Visual Studio ---
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# --- Папки сборки и результаты компиляции ---
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Ll]og/
+[Ll]ogs/
+
+# --- Кэш и настройки Visual Studio ---
+.vs/
+# Visual Studio 2017+ автоматически сгенерированные файлы
+Generated\ Files/
+
+# --- Временные файлы WPF и сборки ---
+*_wpftmp.csproj  # Временный проект, создаваемый WPF при сборке[reference:1]
+*.vshost.exe
+*.vshost.exe.config
+*.vshost.exe.manifest
+*.pdb
+*.cache
+*.resources
+*.resx
+*.tt~
+
+# --- Прочие временные файлы сборки ---
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*.log
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# --- Результаты тестов ---
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.VisualState.xml
+TestResult.xml
+nunit-*.xml
+
+# --- Пакеты NuGet ---
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# --- Публикация (ClickOnce, Azure и т.д.) ---
+publish/
+*.[Pp]ublish.xml
+*.azurePubxml
+*.pubxml
+*.publishproj
+PublishScripts/
+
+# --- Файлы IDE (ReSharper, Rider и др.) ---
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+
+# --- Файлы инструментов покрытия кода ---
+*.dotCover
+.axoCover/*
+!.axoCover/settings.json
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+_NCrunch_*
+.*crunch*.local.xml
+nCrunchTemp_*
+
+# --- Системные файлы ОС ---
+.DS_Store
+Thumbs.db

@@ -1,35 +1,33 @@
 ﻿<Application x:Class="Chipher.App"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:local="clr-namespace:Chipher"
              xmlns:vm="clr-namespace:Chipher.ViewModels"
-             xmlns:views="clr-namespace:Chipher.Views"
-             StartupUri="MainWindow.xaml">
+             xmlns:views="clr-namespace:Chipher.Views">
     <Application.Resources>
-        
+
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Chipher;component/Resources/Styles/Buttons.xaml"></ResourceDictionary>
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/Buttons.xaml" />
             </ResourceDictionary.MergedDictionaries>
-            
-            
+
+
             <DataTemplate DataType="{x:Type vm:EncryptViewModel}">
-                <views:EncryptView></views:EncryptView>
+                <views:EncryptView />
             </DataTemplate>
-            
+
             <DataTemplate DataType="{x:Type vm:DecryptViewModel}">
-                <views:DecryptView></views:DecryptView>
+                <views:DecryptView />
             </DataTemplate>
-            
+
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
-                <views:SettingsView></views:SettingsView>
+                <views:SettingsView />
             </DataTemplate>
-            
+
             <DataTemplate DataType="{x:Type vm:LoginViewModel}">
-                <views:LoginView></views:LoginView>
+                <views:LoginView />
             </DataTemplate>
-            
+
         </ResourceDictionary>
-        
+
     </Application.Resources>
 </Application>

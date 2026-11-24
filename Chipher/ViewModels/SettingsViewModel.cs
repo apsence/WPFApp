@@ -2,5 +2,4 @@
 
 public class SettingsViewModel : PageViewModel
 {
-    
 }
