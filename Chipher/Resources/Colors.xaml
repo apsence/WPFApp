@@ -30,10 +30,10 @@
     <Color x:Key="PrimaryButtonHoverColor">#303E52</Color>
     <Color x:Key="PrimaryButtonPressedColor">#1D2633</Color>
     <Color x:Key="PrimaryButtonBorderColor">#3B82F6</Color>
-    
+
     <!-- ─── Кнопки: кисти с прозрачностью ───────────────── -->
-    <SolidColorBrush x:Key="ButtonHoverOverlay"   Color="#11FFFFFF"/>
-    <SolidColorBrush x:Key="ButtonPressedOverlay" Color="#22FFFFFF"/>
+    <SolidColorBrush x:Key="ButtonHoverOverlay" Color="#11FFFFFF" />
+    <SolidColorBrush x:Key="ButtonPressedOverlay" Color="#22FFFFFF" />
 
     <SolidColorBrush x:Key="PrimaryButtonBackgroundBrush"
                      Color="{StaticResource PrimaryButtonBackgroundColor}" />

@@ -5,49 +5,92 @@
         <ResourceDictionary Source="/Chipher;component/Resources/Colors.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <Style x:Key="DarkPasswordPasswordInput" TargetType="PasswordBox">
-        <Setter Property="Background" Value="{StaticResource SidebarBrush}" />
-        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
-        <Setter Property="CaretBrush" Value="{StaticResource TextPrimaryBrush}" />
-        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="Padding" Value="8" />
-        <Setter Property="Height" Value="36" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontSize" Value="14" />
+    <!-- =========================================================
+         База: только то, что есть у Control.
+         ========================================================= -->
+    <Style x:Key="DarkInputBase" TargetType="Control">
+        <Setter Property="Background"             Value="{StaticResource SidebarBrush}"/>
+        <Setter Property="Foreground"             Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="BorderBrush"            Value="{StaticResource BorderBrush}"/>
+        <Setter Property="BorderThickness"        Value="1"/>
+        <Setter Property="Height"                 Value="36"/>
+        <Setter Property="FontSize"               Value="16"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="5 0 0 0"></Setter>
+    </Style>
+
+    <!-- =========================================================
+         Темный PasswordBox
+         ========================================================= -->
+    <Style x:Key="DarkPasswordBoxStyle" TargetType="PasswordBox"
+           BasedOn="{StaticResource DarkInputBase}">
+
+        <Setter Property="CaretBrush" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="MaxLength"  Value="24"/>
 
         <Setter Property="Template">
             <Setter.Value>
-                
                 <ControlTemplate TargetType="PasswordBox">
-
                     <Border Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
                             CornerRadius="4">
 
                         <ScrollViewer x:Name="PART_ContentHost"
-                                      Margin="{TemplateBinding Padding}"
-                                      VerticalAlignment="Center" />
-
+                                      Focusable="False"
+                                      VerticalScrollBarVisibility="Hidden"
+                                      HorizontalScrollBarVisibility="Hidden"/>
                     </Border>
-
-                    <ControlTemplate.Triggers>
-
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter Property="Cursor" Value="Hand" />
-                            <Setter Property="Background" Value="#3F3F3F" />
-                        </Trigger>
-
-                        <Trigger Property="IsFocused" Value="True">
-                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                            <Setter Property="Cursor" Value="IBeam" />
-                        </Trigger>
-
-                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#3F3F3F"/>
+            </Trigger>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Trigger>
+        </Style.Triggers>
+    </Style>
+    
+    <!-- =========================================================
+         Темный TextBox
+         ========================================================= -->
+    <Style x:Key="DarkTextBoxStyle" TargetType="TextBox"
+           BasedOn="{StaticResource DarkInputBase}">
+
+        <Setter Property="CaretBrush" Value="{StaticResource TextPrimaryBrush}"/>
+        <Setter Property="MaxLength"  Value="24"/>
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            Padding="{TemplateBinding Padding}"
+                            CornerRadius="4">
+
+                        <ScrollViewer x:Name="PART_ContentHost"
+                                      Focusable="False"
+                                      VerticalScrollBarVisibility="Hidden"
+                                      HorizontalScrollBarVisibility="Hidden"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+
+        <Style.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+                <Setter Property="Background" Value="#3F3F3F"/>
+            </Trigger>
+            <Trigger Property="IsFocused" Value="True">
+                <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
 </ResourceDictionary>
