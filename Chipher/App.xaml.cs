@@ -14,7 +14,7 @@ public partial class App : Application
 
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        LoginView login = new();
+        MainWindow login = new();
         var result = login.ShowDialog();
 
         if (result == true)

@@ -19,10 +19,23 @@
         <Resource Include="Resources\Images\UI\showEye.png" />
         <None Remove="Resources\Images\UI\rightLeftArrow.png" />
         <Resource Include="Resources\Images\UI\rightLeftArrow.png" />
+        <None Remove="Resources\Images\UI\user.png" />
+        <Resource Include="Resources\Images\UI\user.png" />
+        <None Remove="Resources\Images\UI\favorite.png" />
+        <Resource Include="Resources\Images\UI\favorite.png" />
+        <None Remove="Resources\Images\UI\folder.png" />
+        <Resource Include="Resources\Images\UI\folder.png" />
+        <None Remove="Resources\Images\UI\padlock.png" />
+        <Resource Include="Resources\Images\UI\padlock.png" />
+        <None Remove="Resources\Images\UI\settings.png" />
+        <Resource Include="Resources\Images\UI\settings.png" />
+        <None Remove="Resources\Images\UI\bluePadlock.png" />
+        <Resource Include="Resources\Images\UI\bluePadlock.png" />
     </ItemGroup>
 
     <ItemGroup>
       <PackageReference Include="FluentValidation" Version="12.2.0" />
+      <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     </ItemGroup>
 
 </Project>

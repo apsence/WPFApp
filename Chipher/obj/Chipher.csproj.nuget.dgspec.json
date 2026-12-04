@@ -47,6 +47,10 @@
             "FluentValidation": {
               "target": "Package",
               "version": "[12.2.0, )"
+            },
+            "Microsoft.Data.Sqlite": {
+              "target": "Package",
+              "version": "[11.0.0, )"
             }
           },
           "imports": [

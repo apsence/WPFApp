@@ -1,5 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Chipher.Controls">
 
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Chipher;component/Resources/Colors.xaml" />
@@ -95,7 +96,7 @@
     </Style>
 
     <!-- Стиль кнопки показать данные (пароль, глаз) -->
-    <Style x:Key="ToggleVisibilityButtonStyle" TargetType="Button"
+    <Style x:Key="IconButtonStyle" TargetType="Button"
            BasedOn="{StaticResource MainButtonStyle}">
         <!-- <Setter Property="Background" Value="{StaticResource PrimaryButtonBackgroundBrush}"/> -->
         <!-- <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"></Setter> -->
@@ -137,5 +138,76 @@
         </Setter>
 
     </Style>
+    
+    <!-- Стиль кнопки сайдбара (иконка - текст - иконка) -->
+    <Style x:Key="IconRowButtonStyle" TargetType="controls:IconRowButton">
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
+    <Setter Property="BorderThickness" Value="0"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Padding" Value="5,0"/>
+    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
 
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="controls:IconRowButton">
+                <Border x:Name="Root"
+                        Background="{TemplateBinding Background}"
+                        Padding="{TemplateBinding Padding}">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="35"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="35"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0"
+                                Background="White"
+                                Width="20" Height="20"
+                                VerticalAlignment="Center">
+                            <Border.OpacityMask>
+                                <ImageBrush ImageSource="{TemplateBinding IconSource}"
+                                            Stretch="Uniform"/>
+                            </Border.OpacityMask>
+                        </Border>
+
+                        <!-- Иконка слева — из IconContent -->
+                        <ContentPresenter Grid.Column="0"
+                                          Content="{TemplateBinding IconContent}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+
+                        <!-- Текст по центру — из Content -->
+                        <ContentPresenter Grid.Column="1"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"/>
+
+                        <Image Grid.Column="2"
+                               Source="{TemplateBinding TrailingIconSource}"
+                               Stretch="Uniform"
+                               Margin="3"/>
+                    </Grid>
+                </Border>
+
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Root" Property="Background"
+                                Value="{StaticResource ButtonHoverOverlay}"/>
+                    </Trigger>
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Root" Property="Background"
+                                Value="{StaticResource ButtonPressedOverlay}"/>
+                    </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="Root" Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
 </ResourceDictionary>

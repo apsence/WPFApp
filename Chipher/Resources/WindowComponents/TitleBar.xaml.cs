@@ -1,6 +1,8 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
+using Chipher.Views;
 
 namespace Chipher.Resources.WindowComponents;
 
@@ -9,6 +11,13 @@ public partial class TitleBar : UserControl
     public TitleBar()
     {
         InitializeComponent();
+        
+        Loaded += (_, _) =>
+        {
+            if (ParentWindow is LoginView)
+                MaximizeWindowButton.IsEnabled = false;
+            
+        };
     }
 
     /// <summary>Окно, в котором лежит этот TitleBar. null — если ещё не в дереве.</summary>
@@ -28,6 +37,7 @@ public partial class TitleBar : UserControl
 
     private void MinimizeWindow(object sender, RoutedEventArgs e)
     {
+        
         if (ParentWindow is { } window)
             window.WindowState = WindowState.Minimized;
     }
@@ -35,6 +45,7 @@ public partial class TitleBar : UserControl
     private void ToggleMaximizeWindow(object sender, RoutedEventArgs e)
     {
         if (ParentWindow is not { } window) return;
+        if (window is LoginView) return;
 
         window.WindowState = window.WindowState == WindowState.Maximized
             ? WindowState.Normal

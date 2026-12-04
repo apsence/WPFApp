@@ -9,18 +9,33 @@ using FluentValidation;
 
 namespace Chipher.Views;
 
-public partial class LoginView : Window
+public partial class LoginView
 {
     private readonly record struct FieldValidation(
         string Label,
         Func<string> GetValue,
         Func<string, string?> Validate
     );
+
+    public enum PagesEnum
+    {
+        Login,
+        Register
+    }
+    
+    private PagesEnum _moveToPage = PagesEnum.Login;
+
+    public PagesEnum MoveToPage
+    {
+        get => _moveToPage;
+        private set =>  _moveToPage = value;
+    }
     
     private readonly FieldValidation[] _validationFields;
     
     private bool _emailTouched;
     private bool _passwordTouched;
+    private bool _confirmPasswordTouched;
     
     private readonly EmailValidator _emailValidator = new EmailValidator();
     private readonly PasswordValidator _passwordValidator = new PasswordValidator();
@@ -39,8 +54,9 @@ public partial class LoginView : Window
 
         _validationFields = new[]
         {
-            new FieldValidation("Email",  () => EmailBox.Text,        v => FirstError(_emailValidator.Validate(v))),
-            new FieldValidation("Пароль", () => PasswordBox.Password, v => FirstError(_passwordValidator.Validate(v))),
+            new FieldValidation("Email",  () => EmailBox.Text,                      v => FirstError(_emailValidator.Validate(v))),
+            new FieldValidation("Пароль", () => PasswordBox.Password,               v => FirstError(_passwordValidator.Validate(v))),
+            new FieldValidation("Подтверждение", () => ConfirmPasswordBox.Password, v => ValidateConfirmPassword(v)),
         };
     }
 
@@ -48,6 +64,7 @@ public partial class LoginView : Window
     {
         "Email"  => _emailTouched,
         "Пароль" => _passwordTouched,
+        "Подтверждение" => _confirmPasswordTouched,
         _ => true
     };
     
@@ -64,7 +81,7 @@ public partial class LoginView : Window
 
             var error = field.Validate(field.GetValue());
             if (error is not null)
-                errors.Add(/*{field.Label}:*/ $"{error}");
+                errors.Add(error);
         }
 
         return errors.Count > 0 ? string.Join(Environment.NewLine, errors) : null;
@@ -72,6 +89,8 @@ public partial class LoginView : Window
     
     private void RefreshHint()
     {
+        if (MoveToPage == PagesEnum.Login) return;
+        
         var error = GetCombinedError();
 
         if (error is null)
@@ -182,6 +201,14 @@ public partial class LoginView : Window
         RefreshHint();
     }
     
+    private void ConfirmPasswordBox_OnLostFocus(object sender, RoutedEventArgs e)
+    {
+        if (MoveToPage == PagesEnum.Login) return;
+        
+        _confirmPasswordTouched = true;
+        RefreshHint();
+    }
+    
     private void SyncPasswordToTextBox(PasswordBox passwordBox, TextBox textBox)
     {
         if (_isUpdatingPassword)
@@ -221,68 +248,103 @@ public partial class LoginView : Window
             : Visibility.Collapsed;
     }
 
-    private void ValidateEmail(string email)
+    private string? ValidateConfirmPassword(string confirm)
     {
-        var result = _emailValidator.Validate(email);
-
-        if (!result.IsValid)
-        {
-            string? errorMessage = result.Errors.FirstOrDefault()?.ErrorMessage;
-            
-            HintTextBlock.Content = errorMessage;
-            HintTextBlock.Visibility = Visibility.Visible;
-        }
-        else
-        {
-            HintTextBlock.Content = "";
-            HintTextBlock.Visibility = Visibility.Collapsed;
-        }
-    }
-
-    private void ValidatePassword(string password)
-    {
+        if(MoveToPage == PagesEnum.Login) 
+            return null;
         
-        var result = _passwordValidator.Validate(password);
+        if(string.IsNullOrEmpty(confirm)) 
+            return "Подтвердите пароль";
 
-        if (!result.IsValid)
-        {
-            string? errorMessage = result.Errors.FirstOrDefault()?.ErrorMessage;
-            
-            HintTextBlock.Content = errorMessage;
-            HintTextBlock.Visibility = Visibility.Visible;
-        }
-        else
-        {
-            HintTextBlock.Content = "";
-            HintTextBlock.Visibility = Visibility.Collapsed;
-        }
-    }
-    
-    private void IsPasswordsEqual(object sender, RoutedEventArgs e)
-    {
-        
+        if (confirm != PasswordBox.Password)
+            return "Пароли не совпадают";
+
+        return null;
     }
 
     private void TryEnter(object sender, RoutedEventArgs e)
     {
+        if (MoveToPage == PagesEnum.Register)
+        {
+            _emailTouched = _passwordTouched = _confirmPasswordTouched = true;
+
+            var error = GetCombinedError();
+
+            if (error is not null)
+            {
+                HintTextBlock.Content = error;
+                HintTextBlock.Visibility = Visibility.Visible;
+                return;
+            }
+
+            Register(); 
+        }
+    }
+
+    private void Register()
+    {
+        
     }
 
     private void RegisterLink_OnClick(object sender, RoutedEventArgs e)
     {
-        ChangeRegVisibility(true);
+        MoveToPage = PagesEnum.Register;
+        ChangeRegVisibility();
     }
 
-    private void ChangeRegVisibility(bool state)
+    private void ChangeRegVisibility()
     {
-        ConfirmPasswordForm.Visibility = state ? Visibility.Visible : Visibility.Collapsed;
         
-        // HeaderButton намеренно Hidden, а не Collapsed —
-        // иначе балансир (Binding на ActualWidth) схлопнется и «Вход» сдвинется.
-        HeaderButton.Visibility = state ? Visibility.Visible : Visibility.Hidden;
+        // Текущая страница Register -> переходим на Login
+        if(MoveToPage == PagesEnum.Register)
+        {
+            // На случай, если при переходе «Регистрация» → «Вход» → «Регистрация» флаг может остаться false
+            _confirmPasswordTouched = true;
+            
+            ConfirmPasswordForm.Visibility = Visibility.Visible;
+        
+            // HeaderButton намеренно Hidden, а не Collapsed —
+            // иначе балансир (Binding на ActualWidth) схлопнется и «Вход» сдвинется.
+            HeaderButton.Visibility = Visibility.Visible;
+
+            LinksPanel.Visibility = Visibility.Collapsed;
+
+            HintTextBlock.Visibility = Visibility.Visible;
+
+            ClearFields();
+        }
+        
+        // Текущая страница Login -> переходим на Register
+        else if (MoveToPage == PagesEnum.Login)
+        {
+            _confirmPasswordTouched = false;
+            
+            ConfirmPasswordForm.Visibility = Visibility.Collapsed;
+        
+            // HeaderButton намеренно Hidden, а не Collapsed —
+            // иначе балансир (Binding на ActualWidth) схлопнется и «Вход» сдвинется.
+            HeaderButton.Visibility = Visibility.Hidden;
+
+            LinksPanel.Visibility = Visibility.Visible;
+
+            HintTextBlock.Visibility = Visibility.Collapsed;
+
+            ClearFields();
+        }
+        
+    }
+
+    private void ClearFields()
+    {
+        EmailBox.Clear();
+        PasswordBox.Clear();
+        ConfirmPasswordBox.Clear();
     }
     
     private void HeaderButton_OnClick(object sender, RoutedEventArgs e)
     {
-        ChangeRegVisibility(false);
+        MoveToPage = PagesEnum.Login;
+        ChangeRegVisibility();
     }
+    
 }
