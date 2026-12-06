@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "T6b7C7dNNRc=",
+  "dgSpecHash": "d8ecLeuhVD0=",
   "success": true,
   "projectFilePath": "D:\\repos\\Chipher\\Chipher\\Chipher.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\SashaGritskevich\\.nuget\\packages\\bcrypt.net-next\\4.2.0\\bcrypt.net-next.4.2.0.nupkg.sha512",
     "C:\\Users\\SashaGritskevich\\.nuget\\packages\\fluentvalidation\\12.2.0\\fluentvalidation.12.2.0.nupkg.sha512",
     "C:\\Users\\SashaGritskevich\\.nuget\\packages\\microsoft.data.sqlite\\11.0.0\\microsoft.data.sqlite.11.0.0.nupkg.sha512",
     "C:\\Users\\SashaGritskevich\\.nuget\\packages\\microsoft.data.sqlite.core\\11.0.0\\microsoft.data.sqlite.core.11.0.0.nupkg.sha512",

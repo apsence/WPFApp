@@ -1,4 +1,5 @@
 ﻿using System.Windows;
+using Chipher.Services.Database;
 using Chipher.Views;
 
 namespace Chipher;
@@ -11,10 +12,11 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        DatabaseService.Initialize();
 
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
-        MainWindow login = new();
+        LoginView login = new();
         var result = login.ShowDialog();
 
         if (result == true)

@@ -19,4 +19,5 @@ public partial class MainWindow : Window
         _vm.CurrentPage = new SettingsViewModel();
     }
     
+    
 }

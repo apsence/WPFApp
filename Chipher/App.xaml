@@ -8,6 +8,11 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Chipher;component/Resources/Styles/Buttons.xaml" />
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/Icons.xaml" />
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/ListBox.xaml" />
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/Input.xaml" />
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/TextBlocks.xaml" />
+                <ResourceDictionary Source="/Chipher;component/Resources/Styles/CheckBoxes.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
 

@@ -4,13 +4,16 @@
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
         xmlns:windowComponents="clr-namespace:Chipher.Resources.WindowComponents"
         xmlns:controls="clr-namespace:Chipher.Controls"
+        xmlns:services="clr-namespace:Chipher.Services.UI"
+        xmlns:views="clr-namespace:Chipher.Views" 
 
         Title="MainWindow"
         Height="550"
         Width="825"
-
         WindowStartupLocation="CenterScreen"
-        WindowStyle="None">
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent">
 
     
     <shell:WindowChrome.WindowChrome>
@@ -24,26 +27,20 @@
     
     <Window.Resources>
 
-        <!-- Стили кнопок -->
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Chipher;component/Resources/Styles/Buttons.xaml" />
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-
     </Window.Resources>
 
-    <!-- Сетка окна -->
-    <Border BorderBrush="{StaticResource BorderBrush}" BorderThickness="1">
-        <Grid Background="{StaticResource WindowBackgroundBrush}">
-
+    <Grid>
+    <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
+    <services:ClippedBorder CornerRadius="6"
+                            Background="{StaticResource WindowBackgroundBrush}">
+        <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition Height="35" />
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
             <!-- Шапка -->
-            <windowComponents:TitleBar Grid.Row="0"></windowComponents:TitleBar>
+            <windowComponents:TitleBar Grid.Row="0" />
 
             <!-- Разделение окна: сайдбар + контент -->
             <Grid Grid.Row="1">
@@ -59,14 +56,14 @@
 
                     <Grid>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="40"></RowDefinition>
-                            <RowDefinition Height="40"></RowDefinition>
-                            <RowDefinition Height="40"></RowDefinition>
-                            <RowDefinition Height="5"></RowDefinition>
-                            <RowDefinition Height="40"></RowDefinition>
-                            <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="5" />
+                            <RowDefinition Height="40" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
-                        
+
                         <controls:IconRowButton
                             Grid.Row="0"
                             Style="{StaticResource IconRowButtonStyle}"
@@ -86,7 +83,7 @@
                                                     Width="20" Height="20"/>
                             </controls:IconRowButton.IconContent>
                         </controls:IconRowButton>
-                        
+
                         <controls:IconRowButton
                             Grid.Row="2"
                             Style="{StaticResource IconRowButtonStyle}"
@@ -96,10 +93,10 @@
                                                     Width="20" Height="20"/>
                             </controls:IconRowButton.IconContent>
                         </controls:IconRowButton>
-                        
-                        
-                        <Border Grid.Row="3" BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="0 1 0 0"></Border>
+
+                        <Border Grid.Row="3"
+                                BorderBrush="{StaticResource BorderBrush}"
+                                BorderThickness="0 1 0 0" />
 
                         <controls:IconRowButton
                             Grid.Row="4"
@@ -110,60 +107,74 @@
                                                     Width="20" Height="20"/>
                             </controls:IconRowButton.IconContent>
                         </controls:IconRowButton>
-                        
-                        <TextBlock Grid.Row="5" 
-                                   VerticalAlignment="Bottom" 
+
+                        <TextBlock Grid.Row="5"
+                                   VerticalAlignment="Bottom"
                                    HorizontalAlignment="Center"
                                    Text="Version 1.0"
                                    Foreground="{StaticResource TextSecondaryBrush}"
                                    FontSize="12"
-                                   Padding="0 0 0 10">
-                            
-                        </TextBlock>
-
+                                   Padding="0 0 0 10" />
                     </Grid>
-
                 </Border>
 
                 <!-- Пользовательская область -->
                 <Grid Grid.Column="1">
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="50"></RowDefinition>
-                        <RowDefinition Height="*"></RowDefinition>
-                        <RowDefinition Height="45"></RowDefinition>
+                        <RowDefinition Height="50" />
+                        <RowDefinition Height="*" />
                     </Grid.RowDefinitions>
-                    
+
                     <!-- Хедер страницы -->
-                    <Border 
-                            Background="{StaticResource SidebarBrush}"
+                    <Border Background="{StaticResource SidebarBrush}"
                             Padding="5 0"
                             BorderThickness="0 0 0 1"
                             BorderBrush="{StaticResource BorderBrush}">
-                        
                         <Button Width="45"
                                 Height="45"
                                 Style="{StaticResource MainButtonStyle}"
                                 HorizontalAlignment="Right">
                             <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/user.png"
                                                 Width="35" Height="35"/>
-                            
                         </Button>
-                        
                     </Border>
-                    
-                    <!-- Контент страницы -->
-                    <Border Grid.Row="1"
-                                    Background="{StaticResource SidebarBrush}"
-                                    BorderThickness="0"></Border>
-                    
-                    <Border Grid.Row="2"
-                            Background="{StaticResource SidebarBrush}"
-                            BorderThickness="0 1 0 0"
-                            BorderBrush="{StaticResource BorderBrush}"></Border>
-                </Grid>
 
+                    <Grid Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"></RowDefinition>
+                            <RowDefinition Height="45"></RowDefinition>
+                        </Grid.RowDefinitions>
+                        
+                        <!-- Контент страницы -->
+                        <Border Grid.Row="0"
+                                Background="{StaticResource SidebarBrush}"
+                                BorderThickness="0">
+                            
+                            <views:PasswordsStorageView/>
+                            
+                        </Border>
+
+                        <!-- Футер -->
+                        <Border Grid.Row="1"
+                                Background="{StaticResource SidebarBrush}"
+                                BorderThickness="0 1 0 0"
+                                BorderBrush="{StaticResource BorderBrush}" />
+                        
+                        
+                        
+                    </Grid>
+                    
+                    
+                </Grid>
             </Grid>
         </Grid>
-    </Border>
+    </services:ClippedBorder>
+
+    <!-- Слой 2: рамка поверх, клипу не подвержена -->
+    <Border CornerRadius="6"
+            BorderBrush="{StaticResource BorderBrush}"
+            BorderThickness="1"
+            IsHitTestVisible="False" />
+</Grid>
 
 </Window>

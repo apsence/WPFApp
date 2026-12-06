@@ -9,10 +9,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Folder Include="Models\"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <None Remove="Resources\Images\UI\hideEye.png"/>
         <Resource Include="Resources\Images\UI\hideEye.png"/>
         <None Remove="Resources\Images\UI\showEye.png" />
@@ -31,9 +27,19 @@
         <Resource Include="Resources\Images\UI\settings.png" />
         <None Remove="Resources\Images\UI\bluePadlock.png" />
         <Resource Include="Resources\Images\UI\bluePadlock.png" />
+        <Resource Include="Resources\Images\UI\uploadImage.png" />
+        <None Remove="Resources\Images\UI\link.png" />
+        <Resource Include="Resources\Images\UI\linkGray.png" />
+        <None Remove="Resources\Images\UI\singleUser.png" />
+        <Resource Include="Resources\Images\UI\singleUserGray.png" />
+        <None Remove="Resources\Images\UI\keyGrey.png" />
+        <Resource Include="Resources\Images\UI\keyGrey.png" />
+        <None Remove="Resources\Images\UI\penLightGray.png" />
+        <Resource Include="Resources\Images\UI\penLightGray.png" />
     </ItemGroup>
 
     <ItemGroup>
+      <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
       <PackageReference Include="FluentValidation" Version="12.2.0" />
       <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
     </ItemGroup>

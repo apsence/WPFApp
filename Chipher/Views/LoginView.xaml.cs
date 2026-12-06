@@ -41,12 +41,6 @@ public partial class LoginView
     private readonly PasswordValidator _passwordValidator = new PasswordValidator();
     
     private bool _isUpdatingPassword;
-
-    private static readonly ImageSource HideEyeIcon = new BitmapImage(
-        new Uri("pack://application:,,,/Chipher;component/Resources/Images/UI/hideEye.png"));
-    
-    private static readonly ImageSource ShowEyeIcon = new BitmapImage(
-        new Uri("pack://application:,,,/Chipher;component/Resources/Images/UI/showEye.png"));
     
     public LoginView()
     {
@@ -54,9 +48,11 @@ public partial class LoginView
 
         _validationFields = new[]
         {
-            new FieldValidation("Email",  () => EmailBox.Text,                      v => FirstError(_emailValidator.Validate(v))),
-            new FieldValidation("Пароль", () => PasswordBox.Password,               v => FirstError(_passwordValidator.Validate(v))),
-            new FieldValidation("Подтверждение", () => ConfirmPasswordBox.Password, v => ValidateConfirmPassword(v)),
+            new FieldValidation("Email", () => EmailBox.Text, v => FirstError(_emailValidator.Validate(v))),
+            
+            new FieldValidation("Пароль", () => PasswordInput.Password, v => FirstError(_passwordValidator.Validate(v))),
+            
+            new FieldValidation("Подтверждение", () => ConfirmPasswordInput.Password, v => ValidateConfirmPassword(v)),
         };
     }
 
@@ -87,6 +83,19 @@ public partial class LoginView
         return errors.Count > 0 ? string.Join(Environment.NewLine, errors) : null;
     }
     
+    private void PasswordInput_LostFocus(object sender, RoutedEventArgs e)
+    {
+        _passwordTouched = true;
+        RefreshHint();
+    }
+
+    private void ConfirmPasswordInput_LostFocus(object sender, RoutedEventArgs e)
+    {
+        if (MoveToPage == PagesEnum.Login) return;
+        _confirmPasswordTouched = true;
+        RefreshHint();
+    }
+    
     private void RefreshHint()
     {
         if (MoveToPage == PagesEnum.Login) return;
@@ -105,91 +114,9 @@ public partial class LoginView
         }
     }
     
-    private void TogglePasswordVisibility(object sender, RoutedEventArgs e)
-    {
-        if (sender is not Button button)
-            return;
-
-        var (passwordBox, textBox, eyeImage) = (button.Tag as string) switch
-        {
-            "Password" => (PasswordBox, PasswordTextBox, EyeImage),
-            "ConfirmPassword" => (ConfirmPasswordBox, ConfirmPasswordTextBox, HideEyeImage),
-            _ => (null, null, null)
-        };
-        
-        if(passwordBox is null ||  textBox is null || eyeImage is null)
-            return;
-
-        bool show = passwordBox.Visibility == Visibility.Visible;
-
-        if (show)
-        {
-            SyncPasswordToTextBox(passwordBox, textBox);
-            
-            passwordBox.Visibility = Visibility.Collapsed;
-            textBox.Visibility = Visibility.Visible;
-
-            textBox.Focus();
-            textBox.CaretIndex = textBox.Text.Length;
-
-            eyeImage.Source = ShowEyeIcon;
-        }
-        else
-        {
-            textBox.Visibility = Visibility.Collapsed;
-            passwordBox.Visibility = Visibility.Visible;
-
-            passwordBox.Focus();
-
-            eyeImage.Source = HideEyeIcon;
-        }
-    }
-    
-
-    private void OnPasswordChanged(object sender, RoutedEventArgs e)
-    {
-        SyncPasswordToTextBox(PasswordBox, PasswordTextBox);
-        
-        string text = PasswordTextBox.Visibility == Visibility.Visible
-            ? PasswordTextBox.Text
-            : PasswordBox.Password;
-        
-        UpdatePlaceholder(text, PasswordPlaceholder);
-
-        RefreshHint();
-    }
-
-    private void ConfirmPasswordBox_PasswordChanged(object sender, RoutedEventArgs e)
-    {
-        SyncPasswordToTextBox(ConfirmPasswordBox, ConfirmPasswordTextBox);
-        
-        string text = ConfirmPasswordTextBox.Visibility == Visibility.Visible
-            ? ConfirmPasswordTextBox.Text
-            : ConfirmPasswordBox.Password;
-        
-        UpdatePlaceholder(text, ConfirmPasswordPlaceholder);
-    }
-
-    private void ConfirmPasswordTextBox_TextChanged(object sender, TextChangedEventArgs e)
-    {
-        SyncTextBoxToPassword(ConfirmPasswordTextBox, ConfirmPasswordBox);
-        
-        string text = ConfirmPasswordTextBox.Visibility == Visibility.Visible
-            ? ConfirmPasswordTextBox.Text
-            : ConfirmPasswordBox.Password;
-        
-        UpdatePlaceholder(text, ConfirmPasswordPlaceholder);
-    }
-    
     private void EmailBox_LostFocus(object sender, RoutedEventArgs e)
     {
         _emailTouched = true;
-        RefreshHint();
-    }
-
-    private void PasswordBox_LostFocus(object sender, RoutedEventArgs e)
-    {
-        _passwordTouched = true;
         RefreshHint();
     }
     
@@ -201,46 +128,6 @@ public partial class LoginView
         RefreshHint();
     }
     
-    private void ConfirmPasswordBox_OnLostFocus(object sender, RoutedEventArgs e)
-    {
-        if (MoveToPage == PagesEnum.Login) return;
-        
-        _confirmPasswordTouched = true;
-        RefreshHint();
-    }
-    
-    private void SyncPasswordToTextBox(PasswordBox passwordBox, TextBox textBox)
-    {
-        if (_isUpdatingPassword)
-            return;
-
-        try
-        {
-            _isUpdatingPassword = true;
-            textBox.Text = passwordBox.Password;
-        }
-        finally
-        {
-            _isUpdatingPassword = false;
-        }
-    }
-
-    private void SyncTextBoxToPassword(TextBox textBox, PasswordBox passwordBox)
-    {
-        if (_isUpdatingPassword)
-            return;
-
-        try
-        {
-            _isUpdatingPassword = true;
-            passwordBox.Password = textBox.Text;
-        }
-        finally
-        {
-            _isUpdatingPassword = false;
-        }
-    }
-
     private void UpdatePlaceholder(string text, TextBlock placeholder)
     {
         placeholder.Visibility = string.IsNullOrEmpty(text) 
@@ -250,14 +137,10 @@ public partial class LoginView
 
     private string? ValidateConfirmPassword(string confirm)
     {
-        if(MoveToPage == PagesEnum.Login) 
-            return null;
+        if (MoveToPage == PagesEnum.Login) return null;
+        if (string.IsNullOrEmpty(confirm)) return "Подтвердите пароль";
         
-        if(string.IsNullOrEmpty(confirm)) 
-            return "Подтвердите пароль";
-
-        if (confirm != PasswordBox.Password)
-            return "Пароли не совпадают";
+        if (confirm != PasswordInput.Password) return "Пароли не совпадают";
 
         return null;
     }
@@ -281,11 +164,6 @@ public partial class LoginView
         }
     }
 
-    private void Register()
-    {
-        
-    }
-
     private void RegisterLink_OnClick(object sender, RoutedEventArgs e)
     {
         MoveToPage = PagesEnum.Register;
@@ -294,57 +172,46 @@ public partial class LoginView
 
     private void ChangeRegVisibility()
     {
-        
-        // Текущая страница Register -> переходим на Login
-        if(MoveToPage == PagesEnum.Register)
+        if (MoveToPage == PagesEnum.Register)
         {
-            // На случай, если при переходе «Регистрация» → «Вход» → «Регистрация» флаг может остаться false
             _confirmPasswordTouched = true;
             
-            ConfirmPasswordForm.Visibility = Visibility.Visible;
-        
-            // HeaderButton намеренно Hidden, а не Collapsed —
-            // иначе балансир (Binding на ActualWidth) схлопнется и «Вход» сдвинется.
+            ConfirmPasswordInput.Visibility = Visibility.Visible;
+    
             HeaderButton.Visibility = Visibility.Visible;
-
             LinksPanel.Visibility = Visibility.Collapsed;
-
             HintTextBlock.Visibility = Visibility.Visible;
-
             ClearFields();
         }
-        
-        // Текущая страница Login -> переходим на Register
         else if (MoveToPage == PagesEnum.Login)
         {
             _confirmPasswordTouched = false;
             
-            ConfirmPasswordForm.Visibility = Visibility.Collapsed;
-        
-            // HeaderButton намеренно Hidden, а не Collapsed —
-            // иначе балансир (Binding на ActualWidth) схлопнется и «Вход» сдвинется.
+            ConfirmPasswordInput.Visibility = Visibility.Collapsed;
+    
             HeaderButton.Visibility = Visibility.Hidden;
-
             LinksPanel.Visibility = Visibility.Visible;
-
             HintTextBlock.Visibility = Visibility.Collapsed;
-
             ClearFields();
         }
-        
     }
 
     private void ClearFields()
     {
         EmailBox.Clear();
-        PasswordBox.Clear();
-        ConfirmPasswordBox.Clear();
+        PasswordInput.Password = "";
+        ConfirmPasswordInput.Password = "";
     }
     
     private void HeaderButton_OnClick(object sender, RoutedEventArgs e)
     {
         MoveToPage = PagesEnum.Login;
         ChangeRegVisibility();
+    }
+    
+    private void Register()
+    {
+        
     }
     
 }

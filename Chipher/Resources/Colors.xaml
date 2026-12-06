@@ -12,7 +12,10 @@
     <Color x:Key="AccentDefaultColor">#3B82F6</Color>
     <Color x:Key="AccentHoverColor">#4F8FF7</Color>
     <Color x:Key="AccentPressedColor">#2E6FD4</Color>
+    
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentDefaultColor}" />
+    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
+    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
 
     <!-- ─── Фоны окна (иерархия: темнее → светлее) ──────────── -->
     <SolidColorBrush x:Key="TitleBarBrush" Color="#171717" />  <!-- Header, caption -->
@@ -49,8 +52,6 @@
     <Color x:Key="DangerPressedColor">#A80000</Color>
 
     <!-- ─── Кисти для шаблона MainButtonStyle ──────────────── -->
-    <!-- ЭТИ КЛЮЧИ — «контракт» для MainButtonStyle. Не используйте
-         их в разметке напрямую. Переопределяются в Style.Resources. -->
     <SolidColorBrush x:Key="ButtonHoverBackground"
                      Color="{StaticResource PrimaryButtonHoverColor}" />
     <SolidColorBrush x:Key="ButtonPressedBackground"

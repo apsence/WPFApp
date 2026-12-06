@@ -1,0 +1,5 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <BitmapImage x:Key="ShowEyeIcon" UriSource="/Chipher;component/Resources/Images/UI/showEye.png"/>
+    <BitmapImage x:Key="HideEyeIcon" UriSource="/Chipher;component/Resources/Images/UI/hideEye.png"/>
+</ResourceDictionary>
