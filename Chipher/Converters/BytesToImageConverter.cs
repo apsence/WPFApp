@@ -10,7 +10,7 @@ public class BytesToImageConverter : IValueConverter
     {
         if (value is byte[] bytes)
             return ImageHelper.BytesToImage(bytes);
-        
+
         return null;
     }
 

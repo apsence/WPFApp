@@ -14,10 +14,10 @@ public sealed class MainViewModel : ViewModelBase
 
     public MainViewModel()
     {
-        ShowEncryptCommand = new RelayCommand(() => CurrentPage = _encrypt);
-        ShowDecryptCommand = new RelayCommand(() => CurrentPage = _decrypt);
-        ShowSettingsCommand = new RelayCommand(() => CurrentPage = _settings);
-        CurrentPage = _encrypt;
+        // ShowEncryptCommand = new RelayCommand(() => CurrentPage = _encrypt);
+        // ShowDecryptCommand = new RelayCommand(() => CurrentPage = _decrypt);
+        // ShowSettingsCommand = new RelayCommand(() => CurrentPage = _settings);
+        // CurrentPage = _encrypt;
     }
 
     public PageViewModel CurrentPage

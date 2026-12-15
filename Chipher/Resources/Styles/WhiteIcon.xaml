@@ -7,7 +7,7 @@
             Width="{Binding ActualWidth, RelativeSource={RelativeSource AncestorType=UserControl}}"
             Height="{Binding ActualHeight, RelativeSource={RelativeSource AncestorType=UserControl}}">
         <Border.OpacityMask>
-            <ImageBrush x:Name="MaskBrush" Stretch="Uniform"/>
+            <ImageBrush x:Name="MaskBrush" Stretch="Uniform" />
         </Border.OpacityMask>
     </Border>
 </UserControl>

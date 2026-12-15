@@ -11,26 +11,26 @@ public class IconRowButton : Button
             nameof(IconSource), typeof(ImageSource), typeof(IconRowButton),
             new PropertyMetadata(null));
 
+    public static readonly DependencyProperty TrailingIconSourceProperty =
+        DependencyProperty.Register(
+            nameof(TrailingIconSource), typeof(ImageSource), typeof(IconRowButton),
+            new PropertyMetadata(null));
+
+    public static readonly DependencyProperty IconContentProperty =
+        DependencyProperty.Register(nameof(IconContent), typeof(object), typeof(IconRowButton),
+            new PropertyMetadata(null));
+
     public ImageSource? IconSource
     {
         get => (ImageSource?)GetValue(IconSourceProperty);
         set => SetValue(IconSourceProperty, value);
     }
 
-    public static readonly DependencyProperty TrailingIconSourceProperty =
-        DependencyProperty.Register(
-            nameof(TrailingIconSource), typeof(ImageSource), typeof(IconRowButton),
-            new PropertyMetadata(null));
-
     public ImageSource? TrailingIconSource
     {
         get => (ImageSource?)GetValue(TrailingIconSourceProperty);
         set => SetValue(TrailingIconSourceProperty, value);
     }
-    
-    public static readonly DependencyProperty IconContentProperty =
-        DependencyProperty.Register(nameof(IconContent), typeof(object), typeof(IconRowButton),
-            new PropertyMetadata(null));
 
     public object? IconContent
     {

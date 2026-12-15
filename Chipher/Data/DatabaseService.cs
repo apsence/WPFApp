@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using Microsoft.Data.Sqlite;
 
-namespace Chipher.Services.Database;
+namespace Chipher.Data;
 
 public static class DatabaseService
 {
@@ -9,17 +9,17 @@ public static class DatabaseService
 
     public static void Initialize()
     {
-        string appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
-        string folder = Path.Combine(appDataPath, "Chipher");
+        var appDataPath = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        var folder = Path.Combine(appDataPath, "Chipher");
         Directory.CreateDirectory(folder);
-        
-        string dbPath = Path.Combine(folder, "ChipherDB.db");
+
+        var dbPath = Path.Combine(folder, "ChipherDB.db");
         _connectionString = $"Data Source={dbPath}";
-        
+
         using var connection = new SqliteConnection(_connectionString);
         connection.Open();
-        
-        using var  command = connection.CreateCommand();
+
+        using var command = connection.CreateCommand();
         command.CommandText = """
                                 CREATE TABLE IF NOT EXISTS Users (
                                     Id              INTEGER PRIMARY KEY AUTOINCREMENT,

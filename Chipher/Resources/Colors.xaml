@@ -9,13 +9,24 @@
     <SolidColorBrush x:Key="TextDisabledBrush" Color="#5A5A5A" />  <!-- Задизейбленные элементы -->
 
     <!-- ─── Акцент (primary actions) ─────────────────────────── -->
-    <Color x:Key="AccentDefaultColor">#3B82F6</Color>
-    <Color x:Key="AccentHoverColor">#4F8FF7</Color>
-    <Color x:Key="AccentPressedColor">#2E6FD4</Color>
-    
+    <Color x:Key="AccentDefaultColor">#5689F5</Color>
+    <Color x:Key="AccentSecondaryColor">#4F8FF7</Color>
+    <Color x:Key="AccentTertiaryColor">#2E6FD4</Color>
+
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentDefaultColor}" />
-    <SolidColorBrush x:Key="AccentHoverBrush" Color="{StaticResource AccentHoverColor}" />
-    <SolidColorBrush x:Key="AccentPressedBrush" Color="{StaticResource AccentPressedColor}" />
+    <SolidColorBrush x:Key="AccentSecondaryBrush" Color="{StaticResource AccentSecondaryColor}" />
+    <SolidColorBrush x:Key="AccentTertiaryBrush" Color="{StaticResource AccentTertiaryColor}" />
+
+    <!-- ─── Ночные цвета ─────────────────────────── -->
+    <Color x:Key="MidnightAccentBlueColor">#20212C</Color>
+    <Color x:Key="MidnightBlueColor">#191A23</Color>
+    <Color x:Key="MidnightSecondaryBlueColor">#171820</Color>
+    <Color x:Key="MidnightTertiaryBlueColor">#24252F</Color>
+
+    <SolidColorBrush x:Key="MidnightAccentBlueBrush" Color="{StaticResource MidnightAccentBlueColor}" />
+    <SolidColorBrush x:Key="MidnightBlueBrush" Color="{StaticResource MidnightBlueColor}" />
+    <SolidColorBrush x:Key="MidnightSecondaryBlueBrush" Color="{StaticResource MidnightSecondaryBlueColor}" />
+    <SolidColorBrush x:Key="MidnightTertiaryBlueBrush" Color="{StaticResource MidnightTertiaryBlueColor}" />
 
     <!-- ─── Фоны окна (иерархия: темнее → светлее) ──────────── -->
     <SolidColorBrush x:Key="TitleBarBrush" Color="#171717" />  <!-- Header, caption -->

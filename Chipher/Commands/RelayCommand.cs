@@ -2,25 +2,23 @@
 
 namespace Chipher.Commands;
 
-public sealed class RelayCommand : ICommand
+public sealed class RelayCommand<T> : ICommand
 {
-    private readonly Func<bool> _canExecute;
-    private readonly Action _execute;
+    private readonly Action<T> _execute;
+    private readonly Func<T, bool>? _canExecute;
 
-    public RelayCommand(Action execute, Func<bool>? canExecute = null)
+    public RelayCommand(Action<T> execute, Func<T, bool>? canExecute = null)
     {
         _execute = execute ?? throw new ArgumentNullException(nameof(execute));
         _canExecute = canExecute;
     }
 
     public bool CanExecute(object? parameter)
-    {
-        return _canExecute?.Invoke() ?? true;
-    }
+        => parameter is T t && (_canExecute?.Invoke(t) ?? true);
 
     public void Execute(object? parameter)
     {
-        _execute();
+        if (parameter is T t) _execute(t);
     }
 
     public event EventHandler? CanExecuteChanged

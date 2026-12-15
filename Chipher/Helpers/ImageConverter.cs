@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.IO;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 
@@ -7,7 +8,7 @@ namespace Chipher.Helpers;
 public static class ImageHelper
 {
     /// <summary>
-    /// Читает картинку с диска, ресайзит её до указанных размеров и возвращает массив байтов (PNG).
+    ///     Читает картинку с диска, ресайзит её до указанных размеров и возвращает массив байтов (PNG).
     /// </summary>
     public static byte[]? ProcessImageFile(string filePath, int maxWidth = 124, int maxHeight = 124)
     {
@@ -15,15 +16,15 @@ public static class ImageHelper
         {
             var originalBytes = File.ReadAllBytes(filePath);
             using var ms = new MemoryStream(originalBytes);
-            
+
             // Читаем картинку
             var decoder = BitmapDecoder.Create(ms, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad);
             var frame = decoder.Frames[0];
 
             // Вычисляем пропорции, чтобы не сплющить картинку
-            double ratioX = (double)maxWidth / frame.PixelWidth;
-            double ratioY = (double)maxHeight / frame.PixelHeight;
-            double ratio = Math.Min(ratioX, ratioY); // Берем меньший коэффициент, чтобы картинка вписалась целиком
+            var ratioX = (double)maxWidth / frame.PixelWidth;
+            var ratioY = (double)maxHeight / frame.PixelHeight;
+            var ratio = Math.Min(ratioX, ratioY); // Берем меньший коэффициент, чтобы картинка вписалась целиком
 
             // Если картинка уже маленькая, не растягиваем её
             if (ratio >= 1.0)
@@ -42,13 +43,13 @@ public static class ImageHelper
         catch (Exception ex)
         {
             // Логируем ошибку (например, битый файл)
-            System.Diagnostics.Debug.WriteLine($"Ошибка загрузки изображения: {ex.Message}");
+            Debug.WriteLine($"Ошибка загрузки изображения: {ex.Message}");
             return null;
         }
     }
 
     /// <summary>
-    /// Превращает массив байтов из БД в картинку для WPF.
+    ///     Превращает массив байтов из БД в картинку для WPF.
     /// </summary>
     public static BitmapImage? BytesToImage(byte[]? bytes)
     {

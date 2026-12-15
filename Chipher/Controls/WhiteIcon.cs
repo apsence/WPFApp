@@ -13,15 +13,15 @@ public partial class WhiteIcon : UserControl
             typeof(WhiteIcon),
             new PropertyMetadata(null, OnSourceChanged));
 
+    public WhiteIcon()
+    {
+        InitializeComponent();
+    }
+
     public ImageSource? Source
     {
         get => (ImageSource?)GetValue(SourceProperty);
         set => SetValue(SourceProperty, value);
-    }
-
-    public WhiteIcon()
-    {
-        InitializeComponent();
     }
 
     private static void OnSourceChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)

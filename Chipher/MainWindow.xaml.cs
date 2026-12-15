@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using System.Windows.Input;
 using Chipher.ViewModels;
 
 namespace Chipher;
@@ -18,6 +17,4 @@ public partial class MainWindow : Window
         DataContext = _vm;
         _vm.CurrentPage = new SettingsViewModel();
     }
-    
-    
 }

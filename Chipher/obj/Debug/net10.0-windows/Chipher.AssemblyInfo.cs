@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Chipher")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+cee0cdd147e85d301b54ee00e026a770307c150e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+65783ec511a57c2b49a62410d85060073417bebc")]
 [assembly: System.Reflection.AssemblyProductAttribute("Chipher")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Chipher")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

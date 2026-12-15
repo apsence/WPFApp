@@ -1,4 +1,5 @@
 ﻿<Window x:Class="Chipher.Views.LoginView"
+        KeyDown="LoginView_KeyDown"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
@@ -9,15 +10,15 @@
         xmlns:services="clr-namespace:Chipher.Services.UI"
         mc:Ignorable="d"
         d:DesignHeight="350" d:DesignWidth="300"
-        
+
         Title="Вход"
         Width="400"
         Height="425"
         Background="Transparent"
-        AllowsTransparency="True" 
+        AllowsTransparency="True"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None">
-    
+
     <Window.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -37,180 +38,179 @@
             GlassFrameThickness="0"
             ResizeBorderThickness="0" />
     </shell:WindowChrome.WindowChrome>
-    
+
     <Grid>
-    <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
-    <services:ClippedBorder CornerRadius="12"
-                            Background="{StaticResource WindowBackgroundBrush}">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="35" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
+        <services:ClippedBorder CornerRadius="12"
+                                Background="{StaticResource WindowBackgroundBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-            <windowComponents:TitleBar Grid.Row="0"></windowComponents:TitleBar>
+                <windowComponents:TitleBar Grid.Row="0" />
 
-            <Grid Grid.Row="1">
+                <Grid Grid.Row="1">
 
-                <Border BorderBrush="{StaticResource BorderBrush}"
-                        BorderThickness="1"
-                        Padding="14"
-                        CornerRadius="8"
-                        Width="320"
-                        VerticalAlignment="Center"
-                        HorizontalAlignment="Center">
+                    <Border BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="1"
+                            Padding="14"
+                            CornerRadius="8"
+                            Width="320"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Center">
 
-                    <StackPanel>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="Auto"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
 
-                            <Button Grid.Column="0" x:Name="HeaderButton"
-                                    Style="{StaticResource IconButtonStyle}"
-                                    VerticalAlignment="Center"
-                                    Visibility="Hidden"
-                                    Width="40"
-                                    Height="40"
-                                    Click="HeaderButton_OnClick">
+                                <Button Grid.Column="0" x:Name="HeaderButton"
+                                        Style="{StaticResource IconButtonStyle}"
+                                        VerticalAlignment="Center"
+                                        Visibility="Hidden"
+                                        Width="40"
+                                        Height="40"
+                                        Click="HeaderButton_OnClick">
 
-                                <Image x:Name="BackToLoginButton"
-                                       Source="pack://application:,,,/Chipher;component/Resources/Images/UI/rightLeftArrow.png"
-                                       Stretch="Uniform"
-                                       Margin="3"/>
-                            </Button>
+                                    <Image x:Name="BackToLoginButton"
+                                           Source="pack://application:,,,/Chipher;component/Resources/Images/UI/rightLeftArrowGrey.png"
+                                           Stretch="Uniform"
+                                           Margin="3" />
+                                </Button>
 
-                            <TextBlock Grid.Column="1"
-                                       Text="Вход"
-                                       FontSize="22"
-                                       FontWeight="SemiBold"
-                                       Foreground="{StaticResource TextPrimaryBrush}"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center"/>
+                                <TextBlock Grid.Column="1"
+                                           Text="Вход"
+                                           FontSize="22"
+                                           FontWeight="SemiBold"
+                                           Foreground="{StaticResource TextPrimaryBrush}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" />
 
-                            <!-- Балансир: невидимый отступ той же ширины, что и кнопка -->
-                            <Border Grid.Column="2"
-                                    Width="{Binding ActualWidth, ElementName=HeaderButton}"
-                                    Height="{Binding ActualHeight, ElementName=HeaderButton}"/>
-                        </Grid>
-
-                        <TextBlock Text="Введите пароль для доступа к хранилищу"
-                                   FontSize="12"
-                                   Foreground="{StaticResource TextSecondaryBrush}"
-                                   TextWrapping="Wrap"
-                                   TextAlignment="Center"
-                                   Margin="0, 6, 0, 12" />
-
-                        <Label x:Name="HintTextBlock"
-                               Style="{StaticResource StaticHintLabelStyle}"
-                               Content="Поле должно содержать символ @"
-                               Visibility="Collapsed"
-                               Width="200"
-                               Margin="0 0 20 10"/>
-
-                        <!-- Контейнер для полей ввода -->
-                        <Grid HorizontalAlignment="Center" Width="224">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                                <RowDefinition Height="Auto" />
-                            </Grid.RowDefinitions>
-
-                            <!-- Email -->
-                            <Grid Grid.Row="0" Margin="0 0 0 5">
-                                <TextBox x:Name="EmailBox"
-                                         Style="{StaticResource DarkTextBoxStyle}"
-                                         TextChanged="EmailBox_OnTextChanged"
-                                         LostFocus="EmailBox_LostFocus"/>
-                                <TextBlock x:Name="EmailPlaceholder"
-                                           Text="Email"
-                                           Style="{StaticResource PlaceholderStyle}"/>
+                                <!-- Балансир: невидимый отступ той же ширины, что и кнопка -->
+                                <Border Grid.Column="2"
+                                        Width="{Binding ActualWidth, ElementName=HeaderButton}"
+                                        Height="{Binding ActualHeight, ElementName=HeaderButton}" />
                             </Grid>
 
-                            <!-- Основной пароль -->
-                            <controls:PasswordInput Grid.Row="1" 
-                                                    x:Name="PasswordInput"
-                                                    Margin="0 0 0 5"
-                                                    PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
-                                                    TextBoxStyle="{StaticResource DarkTextBoxStyle}"
-                                                    ToggleButtonStyle="{StaticResource IconButtonStyle}"
-                                                    Placeholder="Пароль"
-                                                    LostFocusOnInput="PasswordInput_LostFocus" />
+                            <TextBlock Text="Введите пароль для доступа к хранилищу"
+                                       FontSize="12"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0, 6, 0, 12" />
 
-                            <!-- Подтверждение пароля -->
-                            <controls:PasswordInput Grid.Row="2" 
-                                                    x:Name="ConfirmPasswordInput"
-                                                    Visibility="Collapsed"
-                                                    PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
-                                                    TextBoxStyle="{StaticResource DarkTextBoxStyle}"
-                                                    ToggleButtonStyle="{StaticResource IconButtonStyle}"
-                                                    Placeholder="Подтверждение"
-                                                    LostFocusOnInput="ConfirmPasswordInput_LostFocus" />
-                        </Grid>
+                            <Label x:Name="HintTextBlock"
+                                   Style="{StaticResource StaticHintLabelStyle}"
+                                   Content="Поле должно содержать символ @"
+                                   Visibility="Collapsed"
+                                   Width="200"
+                                   Margin="0 0 20 10" />
 
-                        <Grid Margin="33 0 0 0" x:Name="LinksPanel">
+                            <!-- Контейнер для полей ввода -->
+                            <Grid HorizontalAlignment="Center" Width="224">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
 
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="15"></RowDefinition>
-                                <RowDefinition Height="5"></RowDefinition>
-                                <RowDefinition Height="25"></RowDefinition>
-                            </Grid.RowDefinitions>
+                                <!-- Email -->
+                                <Grid Grid.Row="0" Margin="0 0 0 5">
+                                    <TextBox x:Name="EmailBox"
+                                             Style="{StaticResource DarkTextBoxStyle}"
+                                             TextChanged="EmailBox_OnTextChanged"
+                                             LostFocus="EmailBox_LostFocus" />
+                                    <TextBlock x:Name="EmailPlaceholder"
+                                               Text="Email"
+                                               Style="{StaticResource PlaceholderStyle}" />
+                                </Grid>
 
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="90"></ColumnDefinition>
-                                <ColumnDefinition Width="100"></ColumnDefinition>
-                            </Grid.ColumnDefinitions>
+                                <!-- Основной пароль -->
+                                <controls:PasswordInput Grid.Row="1"
+                                                        x:Name="PasswordInput"
+                                                        Margin="0 0 0 5"
+                                                        PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
+                                                        TextBoxStyle="{StaticResource DarkTextBoxStyle}"
+                                                        ToggleButtonStyle="{StaticResource IconButtonStyle}"
+                                                        Placeholder="Пароль"
+                                                        LostFocusOnInput="PasswordInput_LostFocus" />
 
-                            <controls:LinkButton
-                                Grid.Row="0"
-                                Grid.Column="0"
-                                x:Name="RegisterButton"
-                                Content="Регистрация"
-                                Style="{StaticResource LinkButtonStyle}"
-                                Click="RegisterLink_OnClick"
-                                HorizontalAlignment="Left"/>
+                                <!-- Подтверждение пароля -->
+                                <controls:PasswordInput Grid.Row="2"
+                                                        x:Name="ConfirmPasswordInput"
+                                                        Visibility="Collapsed"
+                                                        PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
+                                                        TextBoxStyle="{StaticResource DarkTextBoxStyle}"
+                                                        ToggleButtonStyle="{StaticResource IconButtonStyle}"
+                                                        Placeholder="Подтверждение"
+                                                        LostFocusOnInput="ConfirmPasswordInput_LostFocus" />
+                            </Grid>
 
-                            <controls:LinkButton
-                                Grid.Row="0"
-                                Grid.Column="1"
-                                x:Name="ForgetPasswordButton"
-                                Content="Забыли пароль?"
-                                Style="{StaticResource LinkButtonStyle}"/>
+                            <Grid Margin="33 0 0 0" x:Name="LinksPanel">
 
-                            <CheckBox
-                                Grid.Row="2"
-                                Grid.Column="0"
-                                Content="Запомнить"
-                                x:Name="RememberCheckBox"
-                                Style="{StaticResource DarkCheckBoxStyle}"/>
-                        </Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="15" />
+                                    <RowDefinition Height="5" />
+                                    <RowDefinition Height="25" />
+                                </Grid.RowDefinitions>
 
-                        <Button x:Name="ActionButton"
-                                Content="Войти"
-                                Margin="0 20 0 0"
-                                Click="TryEnter"
-                                IsDefault="True"
-                                IsCancel="True"
-                                Style="{StaticResource PrimaryButtonStyle}" />
-                    </StackPanel>
-                </Border>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90" />
+                                    <ColumnDefinition Width="100" />
+                                </Grid.ColumnDefinitions>
 
-                <TextBlock Text="Version"
-                           FontSize="11"
-                           Foreground="{StaticResource TextTertiaryBrush}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Bottom"
-                           Margin="0 0 0 6" />
+                                <controls:LinkButton
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    x:Name="RegisterButton"
+                                    Content="Регистрация"
+                                    Style="{StaticResource LinkButtonStyle}"
+                                    Click="RegisterLink_OnClick"
+                                    HorizontalAlignment="Left" />
+
+                                <controls:LinkButton
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    x:Name="ForgetPasswordButton"
+                                    Content="Забыли пароль?"
+                                    Style="{StaticResource LinkButtonStyle}" />
+
+                                <CheckBox
+                                    Grid.Row="2"
+                                    Grid.Column="0"
+                                    Content="Запомнить"
+                                    x:Name="RememberCheckBox"
+                                    Style="{StaticResource DarkCheckBoxStyle}" />
+                            </Grid>
+
+                            <Button x:Name="ActionButton"
+                                    Content="Войти"
+                                    Margin="0 20 0 0"
+                                    Click="TryEnter"
+                                    IsDefault="True"
+                                    Style="{StaticResource PrimaryButtonStyle}" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Version"
+                               FontSize="11"
+                               Foreground="{StaticResource TextTertiaryBrush}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Bottom"
+                               Margin="0 0 0 6" />
+                </Grid>
             </Grid>
-        </Grid>
-    </services:ClippedBorder>
+        </services:ClippedBorder>
 
-    <!-- Слой 2: рамка поверх -->
-    <Border CornerRadius="12"
-            BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="1"
-            IsHitTestVisible="False"/>
-</Grid>
+        <!-- Слой 2: рамка поверх -->
+        <Border CornerRadius="12"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                IsHitTestVisible="False" />
+    </Grid>
 </Window>

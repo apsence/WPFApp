@@ -64,6 +64,7 @@
                     <Border x:Name="ButtonBorder"
                             Background="{TemplateBinding Background}"
                             BorderThickness="1"
+                            BorderBrush="{StaticResource AccentBrush}"
                             CornerRadius="5">
 
                         <ContentPresenter
@@ -115,8 +116,8 @@
 
                         <ContentPresenter
                             VerticalAlignment="Center"
-                            HorizontalAlignment="Center"></ContentPresenter>
-                        
+                            HorizontalAlignment="Center" />
+
                     </Border>
 
                     <ControlTemplate.Triggers>
@@ -138,89 +139,89 @@
         </Setter>
 
     </Style>
-    
+
     <!-- Стиль кнопки сайдбара (иконка - текст - иконка) -->
     <Style x:Key="IconRowButtonStyle" TargetType="controls:IconRowButton">
-    <Setter Property="Background" Value="Transparent"/>
-    <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-    <Setter Property="BorderThickness" Value="0"/>
-    <Setter Property="Cursor" Value="Hand"/>
-    <Setter Property="Padding" Value="5,0"/>
-    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-    <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
 
-    <Setter Property="Template">
-        <Setter.Value>
-            <ControlTemplate TargetType="controls:IconRowButton">
-                <Border x:Name="Root"
-                        Background="{TemplateBinding Background}"
-                        Padding="{TemplateBinding Padding}">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="35"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="35"/>
-                        </Grid.ColumnDefinitions>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="controls:IconRowButton">
+                    <Border x:Name="Root"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="35" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="35" />
+                            </Grid.ColumnDefinitions>
 
-                        <Border Grid.Column="0"
-                                Background="White"
-                                Width="20" Height="20"
-                                VerticalAlignment="Center">
-                            <Border.OpacityMask>
-                                <ImageBrush ImageSource="{TemplateBinding IconSource}"
-                                            Stretch="Uniform"/>
-                            </Border.OpacityMask>
-                        </Border>
+                            <Border Grid.Column="0"
+                                    Background="White"
+                                    Width="20" Height="20"
+                                    VerticalAlignment="Center">
+                                <Border.OpacityMask>
+                                    <ImageBrush ImageSource="{TemplateBinding IconSource}"
+                                                Stretch="Uniform" />
+                                </Border.OpacityMask>
+                            </Border>
 
-                        <!-- Иконка слева — из IconContent -->
-                        <ContentPresenter Grid.Column="0"
-                                          Content="{TemplateBinding IconContent}"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"/>
+                            <!-- Иконка слева — из IconContent -->
+                            <ContentPresenter Grid.Column="0"
+                                              Content="{TemplateBinding IconContent}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
 
-                        <!-- Текст по центру — из Content -->
-                        <ContentPresenter Grid.Column="1"
-                                          Content="{TemplateBinding Content}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}"
-                                          HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"
-                                          RecognizesAccessKey="True"/>
+                            <!-- Текст по центру — из Content -->
+                            <ContentPresenter Grid.Column="1"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True" />
 
-                        <Image Grid.Column="2"
-                               Source="{TemplateBinding TrailingIconSource}"
-                               Stretch="Uniform"
-                               Margin="3"/>
-                    </Grid>
-                </Border>
+                            <Image Grid.Column="2"
+                                   Source="{TemplateBinding TrailingIconSource}"
+                                   Stretch="Uniform"
+                                   Margin="3" />
+                        </Grid>
+                    </Border>
 
-                <ControlTemplate.Triggers>
-                    <Trigger Property="IsMouseOver" Value="True">
-                        <Setter TargetName="Root" Property="Background"
-                                Value="{StaticResource ButtonHoverOverlay}"/>
-                    </Trigger>
-                    <Trigger Property="IsPressed" Value="True">
-                        <Setter TargetName="Root" Property="Background"
-                                Value="{StaticResource ButtonPressedOverlay}"/>
-                    </Trigger>
-                    <Trigger Property="IsEnabled" Value="False">
-                        <Setter TargetName="Root" Property="Opacity" Value="0.4"/>
-                    </Trigger>
-                </ControlTemplate.Triggers>
-            </ControlTemplate>
-        </Setter.Value>
-    </Setter>
-</Style>
-    
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Root" Property="Background"
+                                    Value="{StaticResource ButtonHoverOverlay}" />
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Root" Property="Background"
+                                    Value="{StaticResource ButtonPressedOverlay}" />
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False">
+                            <Setter TargetName="Root" Property="Opacity" Value="0.4" />
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="AccentButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
-        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"/>
-        <Setter Property="BorderThickness" Value="0"/>
-        <Setter Property="Cursor" Value="Hand"/>
-        <Setter Property="Padding" Value="16,8"/>
-        <Setter Property="FontSize" Value="16"/>
-        <Setter Property="HorizontalContentAlignment" Value="Center"/>
-        <Setter Property="VerticalContentAlignment" Value="Center"/>
-        
+        <Setter Property="Background" Value="{StaticResource AccentBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
@@ -229,30 +230,29 @@
                             CornerRadius="5"
                             Padding="{TemplateBinding Padding}"
                             Background="{TemplateBinding Background}">
-                        
+
                         <ContentPresenter
                             VerticalAlignment="Center"
-                            HorizontalAlignment="Center"></ContentPresenter>
-                        
-                        
-                        
+                            HorizontalAlignment="Center" />
+
+
                     </Border>
-                    
+
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="Root"
                                     Property="Background"
-                                    Value="{StaticResource AccentHoverBrush}" />
+                                    Value="{StaticResource AccentSecondaryBrush}" />
 
                         </Trigger>
 
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="Root"
                                     Property="Background"
-                                    Value="{StaticResource AccentPressedBrush}" />
+                                    Value="{StaticResource AccentTertiaryBrush}" />
                         </Trigger>
                     </ControlTemplate.Triggers>
-                    
+
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

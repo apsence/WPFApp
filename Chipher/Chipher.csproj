@@ -9,39 +9,57 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <None Remove="Resources\Images\UI\hideEye.png"/>
-        <Resource Include="Resources\Images\UI\hideEye.png"/>
-        <None Remove="Resources\Images\UI\showEye.png" />
+        <None Remove="Resources\Images\UI\showEye.png"/>
+        <None Remove="Resources\Images\UI\rightLeftArrow.png"/>
+        <None Remove="Resources\Images\UI\user.png"/>
+        <None Remove="Resources\Images\UI\favorite.png"/>
+        <None Remove="Resources\Images\UI\folder.png"/>
+        <None Remove="Resources\Images\UI\padlock.png"/>
+        <None Remove="Resources\Images\UI\settings.png"/>
+        <None Remove="Resources\Images\UI\bluePadlock.png"/>
+        <Resource Include="Resources\Images\UI\bluePadlock.png"/>
+        <Resource Include="Resources\Images\UI\uploadImageGrey.png" />
+        <None Remove="Resources\Images\UI\link.png"/>
+        <Resource Include="Resources\Images\UI\linkGray.png"/>
+        <None Remove="Resources\Images\UI\singleUser.png"/>
+        <Resource Include="Resources\Images\UI\singleUserGray.png"/>
+        <None Remove="Resources\Images\UI\keyGrey.png"/>
+        <Resource Include="Resources\Images\UI\keyGrey.png"/>
+        <None Remove="Resources\Images\UI\penLightGray.png"/>
+        <Resource Include="Resources\Images\UI\penLightGray.png"/>
+        <None Remove="Resources\Images\UI\folderGrey.png" />
+        <Resource Include="Resources\Images\UI\folderGrey.png" />
+        <None Remove="Resources\Images\UI\hideEyeGrey.png" />
+        <None Remove="Resources\Images\UI\padlockGrey.png" />
+        <Resource Include="Resources\Images\UI\padlockGrey.png" />
+        <None Remove="Resources\Images\UI\rightLeftArrowGrey.png" />
+        <Resource Include="Resources\Images\UI\rightLeftArrowGrey.png" />
+        <None Remove="Resources\Images\UI\showEyeGrey.png" />
         <Resource Include="Resources\Images\UI\showEye.png" />
-        <None Remove="Resources\Images\UI\rightLeftArrow.png" />
-        <Resource Include="Resources\Images\UI\rightLeftArrow.png" />
-        <None Remove="Resources\Images\UI\user.png" />
-        <Resource Include="Resources\Images\UI\user.png" />
-        <None Remove="Resources\Images\UI\favorite.png" />
-        <Resource Include="Resources\Images\UI\favorite.png" />
-        <None Remove="Resources\Images\UI\folder.png" />
-        <Resource Include="Resources\Images\UI\folder.png" />
-        <None Remove="Resources\Images\UI\padlock.png" />
-        <Resource Include="Resources\Images\UI\padlock.png" />
-        <None Remove="Resources\Images\UI\settings.png" />
-        <Resource Include="Resources\Images\UI\settings.png" />
-        <None Remove="Resources\Images\UI\bluePadlock.png" />
-        <Resource Include="Resources\Images\UI\bluePadlock.png" />
-        <Resource Include="Resources\Images\UI\uploadImage.png" />
-        <None Remove="Resources\Images\UI\link.png" />
-        <Resource Include="Resources\Images\UI\linkGray.png" />
-        <None Remove="Resources\Images\UI\singleUser.png" />
-        <Resource Include="Resources\Images\UI\singleUserGray.png" />
-        <None Remove="Resources\Images\UI\keyGrey.png" />
-        <Resource Include="Resources\Images\UI\keyGrey.png" />
-        <None Remove="Resources\Images\UI\penLightGray.png" />
-        <Resource Include="Resources\Images\UI\penLightGray.png" />
+        <None Remove="Resources\Images\UI\starGrey.png" />
+        <Resource Include="Resources\Images\UI\starGrey.png" />
+        <None Remove="Resources\Images\Фон.png" />
+        <Resource Include="Resources\Images\Фон.png" />
+        <None Remove="Resources\Images\UI\settingsGrey.png" />
+        <Resource Include="Resources\Images\UI\settingsGrey.png" />
+        <None Remove="Resources\Images\UI\userGrey.png" />
+        <Resource Include="Resources\Images\UI\userGrey.png" />
+        <None Remove="Resources\Images\UI\hideEye.png" />
+        <Resource Include="Resources\Images\UI\hideEye.png" />
     </ItemGroup>
 
     <ItemGroup>
-      <PackageReference Include="BCrypt.Net-Next" Version="4.2.0" />
-      <PackageReference Include="FluentValidation" Version="12.2.0" />
-      <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0" />
+        <PackageReference Include="BCrypt.Net-Next" Version="4.2.0"/>
+        <PackageReference Include="FluentValidation" Version="12.2.0"/>
+        <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.0"/>
     </ItemGroup>
+
+    <ItemGroup>
+      <Compile Update="Data\DatabaseService.cs">
+        <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      </Compile>
+    </ItemGroup>
+
+
 
 </Project>

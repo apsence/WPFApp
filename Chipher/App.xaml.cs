@@ -1,5 +1,5 @@
 ﻿using System.Windows;
-using Chipher.Services.Database;
+using Chipher.Data;
 using Chipher.Views;
 
 namespace Chipher;
@@ -9,6 +9,25 @@ namespace Chipher;
 /// </summary>
 public partial class App : Application
 {
+    public App()
+    {
+        DispatcherUnhandledException += (s, e) =>
+        {
+            MessageBox.Show(
+                $"{e.Exception.GetType().Name}: {e.Exception.Message}\n\n{e.Exception.StackTrace}",
+                "Unhandled exception");
+            e.Handled = true;
+        };
+
+        AppDomain.CurrentDomain.UnhandledException += (s, e) =>
+        {
+            var ex = e.ExceptionObject as Exception;
+            MessageBox.Show(
+                $"AppDomain: {ex?.GetType().Name}: {ex?.Message}\n\n{ex?.StackTrace}",
+                "Unhandled (AppDomain)");
+        };
+    }
+    
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
@@ -17,9 +36,8 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
         LoginView login = new();
-        var result = login.ShowDialog();
-
-        if (result == true)
+    
+        if (login.ShowDialog() == true)
         {
             MainWindow mainWindow = new(); // Создаем новый экземпляр главного окна
             MainWindow = mainWindow; // Указываем wpf, какое окно теперь главное

@@ -27,7 +27,7 @@ public class ClippedBorder : Border
             return;
         }
 
-        double r = CornerRadius.TopLeft; // один радиус на все углы
+        var r = CornerRadius.TopLeft; // один радиус на все углы
         var clip = new RectangleGeometry(new Rect(0, 0, ActualWidth, ActualHeight), r, r);
         clip.Freeze();
         Clip = clip;

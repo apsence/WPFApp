@@ -5,7 +5,7 @@
         xmlns:windowComponents="clr-namespace:Chipher.Resources.WindowComponents"
         xmlns:controls="clr-namespace:Chipher.Controls"
         xmlns:services="clr-namespace:Chipher.Services.UI"
-        xmlns:views="clr-namespace:Chipher.Views" 
+        xmlns:views="clr-namespace:Chipher.Views"
 
         Title="MainWindow"
         Height="550"
@@ -15,7 +15,7 @@
         AllowsTransparency="True"
         Background="Transparent">
 
-    
+
     <shell:WindowChrome.WindowChrome>
         <shell:WindowChrome
             CaptionHeight="0"
@@ -23,158 +23,159 @@
             GlassFrameThickness="0"
             ResizeBorderThickness="0" />
     </shell:WindowChrome.WindowChrome>
-    
-    
+
+
     <Window.Resources>
 
     </Window.Resources>
 
     <Grid>
-    <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
-    <services:ClippedBorder CornerRadius="6"
-                            Background="{StaticResource WindowBackgroundBrush}">
-        <Grid>
-            <Grid.RowDefinitions>
-                <RowDefinition Height="35" />
-                <RowDefinition Height="*" />
-            </Grid.RowDefinitions>
+        <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
+        <services:ClippedBorder CornerRadius="6"
+                                Background="{StaticResource MidnightAccentBlueBrush}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="35" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
 
-            <!-- Шапка -->
-            <windowComponents:TitleBar Grid.Row="0" />
+                <!-- Шапка -->
+                <windowComponents:TitleBar Grid.Row="0" />
 
-            <!-- Разделение окна: сайдбар + контент -->
-            <Grid Grid.Row="1">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="150" />
-                    <ColumnDefinition Width="*" />
-                </Grid.ColumnDefinitions>
+                <!-- Разделение окна: сайдбар + контент -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="150" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
 
-                <!-- Сайдбар -->
-                <Border Grid.Column="0"
-                        BorderBrush="{StaticResource BorderBrush}"
-                        BorderThickness="0 0 1 0">
+                    <!-- Сайдбар -->
+                    <Border Grid.Column="0"
+                            BorderBrush="{StaticResource BorderBrush}"
+                            BorderThickness="0 0 1 0">
 
-                    <Grid>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="40" />
-                            <RowDefinition Height="40" />
-                            <RowDefinition Height="40" />
-                            <RowDefinition Height="5" />
-                            <RowDefinition Height="40" />
-                            <RowDefinition Height="*" />
-                        </Grid.RowDefinitions>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="5" />
+                                <RowDefinition Height="40" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
 
-                        <controls:IconRowButton
-                            Grid.Row="0"
-                            Style="{StaticResource IconRowButtonStyle}"
-                            Content="Все пароли">
-                            <controls:IconRowButton.IconContent>
-                                <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/padlock.png"
-                                                    Width="20" Height="20"/>
-                            </controls:IconRowButton.IconContent>
-                        </controls:IconRowButton>
+                            <controls:IconRowButton
+                                Grid.Row="0"
+                                Style="{StaticResource IconRowButtonStyle}"
+                                Content="Все пароли">
+                                <controls:IconRowButton.IconContent>
+                                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/padlockGrey.png"
+                                           Stretch="Uniform"
+                                           Width="20"
+                                           Height="20"
+                                           IsHitTestVisible="False" />
+                                </controls:IconRowButton.IconContent>
+                            </controls:IconRowButton>
 
-                        <controls:IconRowButton
-                            Grid.Row="1"
-                            Style="{StaticResource IconRowButtonStyle}"
-                            Content="Избранное">
-                            <controls:IconRowButton.IconContent>
-                                <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/favorite.png"
-                                                    Width="20" Height="20"/>
-                            </controls:IconRowButton.IconContent>
-                        </controls:IconRowButton>
+                            <controls:IconRowButton
+                                Grid.Row="1"
+                                Style="{StaticResource IconRowButtonStyle}"
+                                Content="Избранное">
+                                <controls:IconRowButton.IconContent>
+                                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/starGrey.png"
+                                           Stretch="Uniform"
+                                           Width="20"
+                                           Height="20"
+                                           IsHitTestVisible="False" />
+                                </controls:IconRowButton.IconContent>
+                            </controls:IconRowButton>
 
-                        <controls:IconRowButton
-                            Grid.Row="2"
-                            Style="{StaticResource IconRowButtonStyle}"
-                            Content="Папки">
-                            <controls:IconRowButton.IconContent>
-                                <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/folder.png"
-                                                    Width="20" Height="20"/>
-                            </controls:IconRowButton.IconContent>
-                        </controls:IconRowButton>
+                            <controls:IconRowButton
+                                Grid.Row="2"
+                                Style="{StaticResource IconRowButtonStyle}"
+                                Content="Папки">
+                                <controls:IconRowButton.IconContent>
+                                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/folderGrey.png"
+                                           Stretch="Uniform"
+                                           Width="20"
+                                           Height="20"
+                                           IsHitTestVisible="False" />
+                                </controls:IconRowButton.IconContent>
+                            </controls:IconRowButton>
 
-                        <Border Grid.Row="3"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="0 1 0 0" />
+                            <Border Grid.Row="3"
+                                    BorderBrush="{StaticResource BorderBrush}"
+                                    BorderThickness="0 1 0 0" />
 
-                        <controls:IconRowButton
-                            Grid.Row="4"
-                            Style="{StaticResource IconRowButtonStyle}"
-                            Content="Настройки">
-                            <controls:IconRowButton.IconContent>
-                                <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/settings.png"
-                                                    Width="20" Height="20"/>
-                            </controls:IconRowButton.IconContent>
-                        </controls:IconRowButton>
+                            <controls:IconRowButton
+                                Grid.Row="4"
+                                Style="{StaticResource IconRowButtonStyle}"
+                                Content="Настройки">
+                                <controls:IconRowButton.IconContent>
+                                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/settingsGrey.png"
+                                           Stretch="Uniform"
+                                           Width="20"
+                                           Height="20"
+                                           IsHitTestVisible="False" />
+                                </controls:IconRowButton.IconContent>
+                            </controls:IconRowButton>
 
-                        <TextBlock Grid.Row="5"
-                                   VerticalAlignment="Bottom"
-                                   HorizontalAlignment="Center"
-                                   Text="Version 1.0"
-                                   Foreground="{StaticResource TextSecondaryBrush}"
-                                   FontSize="12"
-                                   Padding="0 0 0 10" />
-                    </Grid>
-                </Border>
+                            <!-- Контейнер для нижней части сайдбара -->
+                            <Grid Grid.Row="5">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />    <!-- Растягивающееся пустое место -->
+                                    <RowDefinition Height="Auto" /> <!-- Кнопка профиля -->
+                                    <RowDefinition Height="Auto" /> <!-- Текст версии -->
+                                </Grid.RowDefinitions>
 
-                <!-- Пользовательская область -->
-                <Grid Grid.Column="1">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="50" />
-                        <RowDefinition Height="*" />
-                    </Grid.RowDefinitions>
+                                
 
-                    <!-- Хедер страницы -->
-                    <Border Background="{StaticResource SidebarBrush}"
-                            Padding="5 0"
-                            BorderThickness="0 0 0 1"
-                            BorderBrush="{StaticResource BorderBrush}">
-                        <Button Width="45"
-                                Height="45"
-                                Style="{StaticResource MainButtonStyle}"
-                                HorizontalAlignment="Right">
-                            <controls:WhiteIcon Source="pack://application:,,,/Chipher;component/Resources/Images/UI/user.png"
-                                                Width="35" Height="35"/>
-                        </Button>
+                                <!-- Текст версии -->
+                                <TextBlock Grid.Row="2"
+                                           HorizontalAlignment="Center"
+                                           Text="Version 1.0"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           FontSize="12"
+                                           Margin="0,0,0,10" />
+                            </Grid>
+                        </Grid>
                     </Border>
 
-                    <Grid Grid.Row="1">
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="*"></RowDefinition>
-                            <RowDefinition Height="45"></RowDefinition>
-                        </Grid.RowDefinitions>
+                    <!-- Пользовательская область -->
+                    <Grid Grid.Column="1"
+                          Background="{StaticResource MidnightBlueBrush}">
                         
-                        <!-- Контент страницы -->
-                        <Border Grid.Row="0"
-                                Background="{StaticResource SidebarBrush}"
-                                BorderThickness="0">
-                            
-                            <views:PasswordsStorageView/>
-                            
-                        </Border>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"></ColumnDefinition>
+                            <ColumnDefinition Width="Auto"></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        
+                        <views:PasswordsStorageView Grid.Column="0"/>
+                        
+                        <Button  Grid.Column="1"
+                                 Width="45"
+                                 Height="45"
+                                 Style="{StaticResource MainButtonStyle}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Top"
+                                 Margin="0 22 10 0">
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/userGrey.png"
+                                   Stretch="Uniform"
+                                   Width="35"
+                                   Height="35"
+                                   IsHitTestVisible="False" />
+                        </Button>
 
-                        <!-- Футер -->
-                        <Border Grid.Row="1"
-                                Background="{StaticResource SidebarBrush}"
-                                BorderThickness="0 1 0 0"
-                                BorderBrush="{StaticResource BorderBrush}" />
-                        
-                        
-                        
                     </Grid>
-                    
-                    
                 </Grid>
             </Grid>
-        </Grid>
-    </services:ClippedBorder>
+        </services:ClippedBorder>
 
-    <!-- Слой 2: рамка поверх, клипу не подвержена -->
-    <Border CornerRadius="6"
-            BorderBrush="{StaticResource BorderBrush}"
-            BorderThickness="1"
-            IsHitTestVisible="False" />
-</Grid>
+        <!-- Слой 2: рамка поверх, клипу не подвержена -->
+        <Border CornerRadius="6"
+                BorderBrush="{StaticResource BorderBrush}"
+                BorderThickness="1"
+                IsHitTestVisible="False" />
+    </Grid>
 
 </Window>

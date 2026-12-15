@@ -1,7 +1,6 @@
 ﻿using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using System.Windows.Media;
 using Chipher.Views;
 
 namespace Chipher.Resources.WindowComponents;
@@ -11,12 +10,11 @@ public partial class TitleBar : UserControl
     public TitleBar()
     {
         InitializeComponent();
-        
+
         Loaded += (_, _) =>
         {
             if (ParentWindow is LoginView)
                 MaximizeWindowButton.IsEnabled = false;
-            
         };
     }
 
@@ -37,7 +35,6 @@ public partial class TitleBar : UserControl
 
     private void MinimizeWindow(object sender, RoutedEventArgs e)
     {
-        
         if (ParentWindow is { } window)
             window.WindowState = WindowState.Minimized;
     }

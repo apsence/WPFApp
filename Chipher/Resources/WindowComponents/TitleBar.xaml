@@ -3,79 +3,79 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             xmlns:local="clr-namespace:Chipher.Resources.WindowComponents"
              mc:Ignorable="d"
              d:DesignHeight="300" d:DesignWidth="300">
     <!-- Header -->
-            <Grid Grid.Row="0"
-                  Background="{StaticResource TitleBarBrush}"
-                  MouseLeftButtonDown="TitleBar_DragMove">
+    <Grid
+        Background="{StaticResource TitleBarBrush}"
+        MouseLeftButtonDown="TitleBar_DragMove">
 
-                <!-- Логотип -->
-                <TextBlock Text="Chipher"
-                           Foreground="White"
-                           VerticalAlignment="Center"
-                           Margin="10, 0" />
+        <!-- Логотип -->
+        <TextBlock Text="Chipher"
+                   Foreground="White"
+                   VerticalAlignment="Center"
+                   Margin="10, 0" />
 
-                <!-- Кнопки шапки -->
-                <StackPanel
-                    Orientation="Horizontal"
-                    HorizontalAlignment="Right">
+        <!-- Кнопки шапки -->
+        <StackPanel
+            Orientation="Horizontal"
+            HorizontalAlignment="Right">
 
-                    <!-- Кнопка сворачивания -->
-                    <Button Width="35"
-                            Style="{StaticResource MainButtonStyle}"
-                            Click="MinimizeWindow">
+            <!-- Кнопка сворачивания -->
+            <Button Width="35"
+                    Style="{StaticResource MainButtonStyle}"
+                    Click="MinimizeWindow">
 
-                        <Path Data="M 0,0 L 10,0"
-                              Stroke="White"
-                              StrokeThickness="2"
-                              VerticalAlignment="Center"
-                              HorizontalAlignment="Center"
-                              SnapsToDevicePixels="True" />
-                    </Button>
+                <Path Data="M 0,0 L 10,0"
+                      Stroke="White"
+                      StrokeThickness="2"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      SnapsToDevicePixels="True" />
+            </Button>
 
-                    <!-- Кнопка разворачивания на весь экран -->
-                    <Button Width="35"
-                            x:Name="MaximizeWindowButton"
-                            Style="{StaticResource MainButtonStyle}"
-                            Click="ToggleMaximizeWindow">
-                        <Path Data="M 0,0 L 10,0 M 10,0 L 10,10 M 10,10 L 0,10 M 0,10 L 0,0"
-                              StrokeThickness="1"
-                              VerticalAlignment="Center"
-                              HorizontalAlignment="Center"
-                              SnapsToDevicePixels="True">
-                            <Path.Style>
-                                <Style TargetType="Path">
-                                    <Setter Property="Stroke" Value="White"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding IsEnabled,
+            <!-- Кнопка разворачивания на весь экран -->
+            <Button Width="35"
+                    x:Name="MaximizeWindowButton"
+                    Style="{StaticResource MainButtonStyle}"
+                    Click="ToggleMaximizeWindow">
+                <Path Data="M 0,0 L 10,0 M 10,0 L 10,10 M 10,10 L 0,10 M 0,10 L 0,0"
+                      StrokeThickness="1"
+                      VerticalAlignment="Center"
+                      HorizontalAlignment="Center"
+                      SnapsToDevicePixels="True">
+                    <Path.Style>
+                        <Style TargetType="Path">
+                            <Setter Property="Stroke" Value="White" />
+                            <Style.Triggers>
+                                <DataTrigger
+                                    Binding="{Binding IsEnabled,
                                                    RelativeSource={RelativeSource AncestorType=Button}}"
-                                                     Value="False">
-                                            <Setter Property="Stroke" Value="#555555"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Path.Style>
-                        </Path>
-                    </Button>
+                                    Value="False">
+                                    <Setter Property="Stroke" Value="#555555" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </Path.Style>
+                </Path>
+            </Button>
 
-                    <!-- Кнопка закрытия -->
-                    <Button Width="35"
-                            Style="{StaticResource DangerButtonStyle}"
-                            Click="CloseWindow">
+            <!-- Кнопка закрытия -->
+            <Button Width="35"
+                    Style="{StaticResource DangerButtonStyle}"
+                    Click="CloseWindow">
 
-                        <Path
-                            Data="M 0,0 L 10,10
+                <Path
+                    Data="M 0,0 L 10,10
                                                          M 10,0 L 0,10"
 
-                            Stroke="White"
-                            StrokeThickness="1"
-                            VerticalAlignment="Center"
-                            HorizontalAlignment="Center"
-                            SnapsToDevicePixels="True" />
-                    </Button>
-                </StackPanel>
+                    Stroke="White"
+                    StrokeThickness="1"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center"
+                    SnapsToDevicePixels="True" />
+            </Button>
+        </StackPanel>
 
-            </Grid>
+    </Grid>
 </UserControl>

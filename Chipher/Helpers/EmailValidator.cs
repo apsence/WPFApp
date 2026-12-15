@@ -1,5 +1,4 @@
-﻿using System.Net.Mail;
-using FluentValidation;
+﻿using FluentValidation;
 
 namespace Chipher.Helpers;
 
