@@ -331,7 +331,7 @@ public partial class LoginView
     private void LoginView_KeyDown(object sender, KeyEventArgs e)
     {
         #if DEBUG
-            if (e.Key == Key.F9)
+            if (e.Key == Key.X)
             {
                 AutoLogin.FillAndLogin(this);
                 e.Handled = true;

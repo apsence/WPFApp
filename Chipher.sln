@@ -2,6 +2,8 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipher", "Chipher\Chipher.csproj", "{505248F9-DCC8-4B3C-ADBE-4DF6377B0E5D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipher.NativeHost", "Chipher.NativeHost\Chipher.NativeHost.csproj", "{8B778188-5E5B-4530-A703-138627B1170B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +14,9 @@ Global
 		{505248F9-DCC8-4B3C-ADBE-4DF6377B0E5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{505248F9-DCC8-4B3C-ADBE-4DF6377B0E5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{505248F9-DCC8-4B3C-ADBE-4DF6377B0E5D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8B778188-5E5B-4530-A703-138627B1170B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8B778188-5E5B-4530-A703-138627B1170B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8B778188-5E5B-4530-A703-138627B1170B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8B778188-5E5B-4530-A703-138627B1170B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

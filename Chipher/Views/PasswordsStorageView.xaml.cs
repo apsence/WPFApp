@@ -29,6 +29,25 @@ public partial class PasswordsStorageView : UserControl
 
         Loaded += (_, _) => LoadPasswords();
     }
+
+    private void SearchBox_OnTextChanged(object sender, TextChangedEventArgs e)
+    {
+        string text = SearchBox.Text;
+
+        if (string.IsNullOrEmpty(text))
+        {
+            SearchBoxPlaceholder.Visibility = Visibility.Visible;
+        }
+        else
+        {
+            SearchBoxPlaceholder.Visibility = Visibility.Collapsed;
+        }
+    }
+
+    private void SearchBox_LostFocus(object sender, RoutedEventArgs e)
+    {
+        
+    }
     
     private void LoadPasswords()
     {
@@ -38,6 +57,7 @@ public partial class PasswordsStorageView : UserControl
             return;
         }
         PasswordsList.ItemsSource = _repo.GetByUser(AuthService.CurrentUserId);
+        PasswordsCountTextBlock.Text = "ⓘ Всего: " + PasswordsList.Items.Count;
     }
 
     // Показать/скрыть пароль конкретной строки

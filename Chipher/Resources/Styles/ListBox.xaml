@@ -19,7 +19,7 @@
             </Grid.ColumnDefinitions>
 
             <!-- Иконка сайта -->
-            <Border Grid.Column="0" Width="52" Height="52" CornerRadius="6" Background="#1E1E1E" Margin="0,0,15,0">
+            <Border Grid.Column="0" Width="52" Height="52" CornerRadius="6" Background="#1B1C1E" Margin="0,0,15,0">
                 <!-- Внимание: Icon должен быть ImageSource -->
                 <Image Source="{Binding IconBytes, Converter={StaticResource BytesToImageConverter}}"
                        Stretch="Uniform" Margin="4" />
@@ -33,12 +33,12 @@
             </StackPanel>
 
             <!-- Вертикальный разделитель -->
-            <Rectangle Grid.Column="2" Fill="#444" Margin="15,5" />
+            <Rectangle Grid.Column="2" Fill="{StaticResource AccentBrush}" Margin="15,5" />
 
             <!-- Пароль: точки или реальный -->
             <TextBlock Grid.Column="3"
-                       Text="{Binding DisplayedPassword}"
-                       Foreground="#AAA"
+                       Text="&#x25CF;&#x25CF;&#x25CF;&#x25CF;&#x25CF;&#x25CF;&#x25CF;&#x25CF;"
+                       Foreground="{StaticResource TextSecondaryBrush}"
                        FontFamily="Consolas"
                        VerticalAlignment="Center"
                        Margin="15,0,20,0"/>
@@ -85,9 +85,9 @@
     </DataTemplate>
 
     <Style x:Key="PasswordRowContainerStyle" TargetType="ListBoxItem">
-        <Setter Property="Background" Value="#2A2A2A" />
+        <Setter Property="Background" Value="{StaticResource MidnightAccentBlueBrush}" />
         <Setter Property="Margin" Value="0,0,0,8" />
-        <Setter Property="Padding" Value="15" />
+        <Setter Property="Padding" Value="10" />
         <Setter Property="FocusVisualStyle" Value="{x:Null}" /> <!-- Убираем пунктирную рамку фокуса -->
 
         <Setter Property="Template">
@@ -103,7 +103,8 @@
                     </Border>
                     <ControlTemplate.Triggers>
                         <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Bd" Property="Background" Value="#333" />
+                            <!-- <Setter TargetName="Bd" Property="Background" Value="{StaticResource MidnightSecondaryBlueBrush}" /> -->
+                            <!-- <Setter Property="Cursor" Value="Hand"></Setter> -->
                         </Trigger>
                         <Trigger Property="IsSelected" Value="True">
                             <Setter TargetName="Bd" Property="BorderBrush" Value="#5B8DEF" />

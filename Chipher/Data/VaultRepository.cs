@@ -51,4 +51,27 @@ public class VaultRepository
         command.Parameters.AddWithValue("@id", itemId);
         command.ExecuteNonQuery();
     }
+
+    public List<VaultItem> FindByHost(int userId, string host)
+    {
+        var all = GetByUser(userId);
+        host = NormalizeHost(host);
+        
+        return all
+            .Where(i => NormalizeHost(i.Url) is { } h &&
+                        (h == host || host.EndsWith("." + h)))
+            .OrderByDescending(i => i.IsFavorite)
+            .ThenByDescending(i => i.UpdatedAt)
+            .ToList();
+        
+    }
+
+    private static string? NormalizeHost(string input)
+    {
+        if (string.IsNullOrWhiteSpace(input)) return null;
+        if(!input.Contains("://")) input = "http://" + input;
+        return Uri.TryCreate(input, UriKind.Absolute, out Uri? uri)
+            ? uri.Host.ToLowerInvariant().TrimStart('w', 'w', 'w', '.')
+            : null;
+    }
 }

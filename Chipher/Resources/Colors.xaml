@@ -10,7 +10,7 @@
 
     <!-- ─── Акцент (primary actions) ─────────────────────────── -->
     <Color x:Key="AccentDefaultColor">#5689F5</Color>
-    <Color x:Key="AccentSecondaryColor">#4F8FF7</Color>
+    <Color x:Key="AccentSecondaryColor">#447AF7</Color>
     <Color x:Key="AccentTertiaryColor">#2E6FD4</Color>
 
     <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource AccentDefaultColor}" />

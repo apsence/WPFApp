@@ -1,0 +1,16 @@
+{
+    "manifest_version": 3,
+    "name": "Chipher Autofill",
+    "version": "1.0",
+    "description": "Автозаполнение паролей из Chipher",
+    "permissions": ["nativeMessaging", "activeTab", "scripting"],
+    "host_permissions": ["<all_urls>"],
+    "action": { "default_popup": "popup.html", "default_title": "Chipher" },
+    "background": { "service_worker": "background.js" },
+    "content_scripts": [{
+        "matches": ["<all_urls>"],
+        "js": ["content.js"]
+    }]
+
+
+}

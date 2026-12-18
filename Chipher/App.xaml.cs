@@ -1,5 +1,6 @@
 ﻿using System.Windows;
 using Chipher.Data;
+using Chipher.Services;
 using Chipher.Views;
 
 namespace Chipher;
@@ -32,6 +33,7 @@ public partial class App : Application
     {
         base.OnStartup(e);
         DatabaseService.Initialize();
+        new AutofillPipeServer().Start();
 
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
 
