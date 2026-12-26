@@ -8,16 +8,20 @@
 
     <!-- Стиль кнопки верхнего бара (закрыть, свернуть)-->
     <Style x:Key="MainButtonStyle" TargetType="Button">
-        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent"/>
         <Setter Property="Foreground" Value="White" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="BorderBrush" Value="Transparent"></Setter>
 
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="Button">
-                    <Border
-                        Background="{TemplateBinding Background}">
+                    <Border x:Name="ButtonBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderThickness="1"
+                        CornerRadius="5"
+                        BorderBrush="{TemplateBinding BorderBrush}">
                         <ContentPresenter
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center" />
@@ -41,12 +45,45 @@
     <!-- Стиль красной кнопки (danger-like) -->
     <Style x:Key="DangerButtonStyle" TargetType="Button"
            BasedOn="{StaticResource MainButtonStyle}">
+        
+        <Setter Property="BorderBrush" Value="{StaticResource DangerBrush}"/>
+        <Setter Property="Background" Value="{StaticResource DangerHoverBrush}"></Setter>
+        <Setter Property="Foreground" Value="{StaticResource DangerBrush}"></Setter>
+        
         <Style.Resources>
             <SolidColorBrush x:Key="ButtonHoverBackground"
                              Color="{StaticResource DangerHoverColor}" />
             <SolidColorBrush x:Key="ButtonPressedBackground"
                              Color="{StaticResource DangerPressedColor}" />
         </Style.Resources>
+    </Style>
+    
+    <!-- Стиль красной кнопки закрытия окна -->
+    <Style x:Key="DangerCloseButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource DangerButtonStyle}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+    </Style>
+    
+    <!-- Стиль красной кнопки точки невозврата (сброс настроек, удаление пароля) -->
+    <Style x:Key="DangerDeleteButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource DangerButtonStyle}">
+        <Setter Property="Background">
+            <Setter.Value>
+                <!-- Opacity от 0.0 (полностью прозрачный) до 1.0 (непрозрачный) -->
+                <SolidColorBrush Color="{StaticResource DangerColor}" Opacity="0.2" />
+            </Setter.Value>
+        </Setter>
+        
+        <Setter Property="BorderBrush" Value="{StaticResource DangerHoverBrush}"/>
+        
+        <Style.Resources>
+            <SolidColorBrush x:Key="ButtonHoverBackground"
+                             Color="{StaticResource DangerHoverColor}" Opacity="0.4"/>
+            <SolidColorBrush x:Key="ButtonPressedBackground"
+                             Color="{StaticResource DangerPressedColor}" Opacity="0.4" />
+        </Style.Resources>
+        
     </Style>
 
     <!-- Стиль основой кнопки -->
@@ -57,6 +94,7 @@
         <Setter Property="Height" Value="38" />
         <Setter Property="FontSize" Value="14" />
         <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}" />
 
         <Setter Property="Template">
             <Setter.Value>
@@ -64,7 +102,7 @@
                     <Border x:Name="ButtonBorder"
                             Background="{TemplateBinding Background}"
                             BorderThickness="1"
-                            BorderBrush="{StaticResource AccentBrush}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
                             CornerRadius="5">
 
                         <ContentPresenter
@@ -95,16 +133,20 @@
         </Setter>
 
     </Style>
+    
+    <Style x:Key="SecondaryButtonStyle" TargetType="Button"
+           BasedOn="{StaticResource PrimaryButtonStyle}">
+        
+        <Setter Property="BorderBrush" Value="{StaticResource BorderBrush}"></Setter>
+        <Setter Property="Background" Value="{StaticResource MidnightBlueBrush}"></Setter>
+        
+    </Style>
 
     <!-- Стиль кнопки показать данные (пароль, глаз) -->
     <Style x:Key="IconButtonStyle" TargetType="Button"
            BasedOn="{StaticResource MainButtonStyle}">
-        <!-- <Setter Property="Background" Value="{StaticResource PrimaryButtonBackgroundBrush}"/> -->
-        <!-- <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}"></Setter> -->
         <Setter Property="Height" Value="30" />
         <Setter Property="Width" Value="30" />
-        <!-- <Setter Property="FontSize" Value="14"/> -->
-        <!-- <Setter Property="FontWeight" Value="SemiBold"/> -->
 
         <Setter Property="Template">
             <Setter.Value>
@@ -146,7 +188,8 @@
         <Setter Property="Foreground" Value="{StaticResource TextPrimaryBrush}" />
         <Setter Property="BorderThickness" Value="0" />
         <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="Padding" Value="5,0" />
+        <Setter Property="Padding" Value="0,0" />
+        <Setter Property="FontWeight" Value="SemiBold" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
 
@@ -163,46 +206,50 @@
                                 <ColumnDefinition Width="35" />
                             </Grid.ColumnDefinitions>
 
-                            <Border Grid.Column="0"
-                                    Background="White"
-                                    Width="20" Height="20"
-                                    VerticalAlignment="Center">
-                                <Border.OpacityMask>
-                                    <ImageBrush ImageSource="{TemplateBinding IconSource}"
-                                                Stretch="Uniform" />
-                                </Border.OpacityMask>
-                            </Border>
+                            <!-- Левая иконка: два состояния по IsActive -->
+                            <controls:StateContentControl Grid.Column="0"
+                                                          Content="{TemplateBinding IconContent}"
+                                                          ActiveContent="{TemplateBinding ActiveIconContent}"
+                                                          IsActive="{TemplateBinding IsActive}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
 
-                            <!-- Иконка слева — из IconContent -->
-                            <ContentPresenter Grid.Column="0"
-                                              Content="{TemplateBinding IconContent}"
-                                              HorizontalAlignment="Center"
-                                              VerticalAlignment="Center" />
-
-                            <!-- Текст по центру — из Content -->
+                            <!-- Текст -->
                             <ContentPresenter Grid.Column="1"
                                               Content="{TemplateBinding Content}"
                                               ContentTemplate="{TemplateBinding ContentTemplate}"
-                                              HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                               RecognizesAccessKey="True" />
 
+                            <!-- Правая (trailing) иконка -->
                             <Image Grid.Column="2"
                                    Source="{TemplateBinding TrailingIconSource}"
                                    Stretch="Uniform"
-                                   Margin="3" />
+                                   Margin="3"
+                                   IsHitTestVisible="False" />
                         </Grid>
                     </Border>
 
                     <ControlTemplate.Triggers>
-                        <Trigger Property="IsMouseOver" Value="True">
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsMouseOver" Value="True"/>
+                                <Condition Property="IsActive"    Value="False"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Root" Property="Background"
-                                    Value="{StaticResource ButtonHoverOverlay}" />
-                        </Trigger>
-                        <Trigger Property="IsPressed" Value="True">
+                                    Value="{StaticResource ButtonHoverOverlay}"/>
+                        </MultiTrigger>
+                        
+                        <MultiTrigger>
+                            <MultiTrigger.Conditions>
+                                <Condition Property="IsPressed" Value="True"/>
+                                <Condition Property="IsActive"  Value="False"/>
+                            </MultiTrigger.Conditions>
                             <Setter TargetName="Root" Property="Background"
-                                    Value="{StaticResource ButtonPressedOverlay}" />
-                        </Trigger>
+                                    Value="{StaticResource ButtonPressedOverlay}"/>
+                        </MultiTrigger>
+                        
                         <Trigger Property="IsEnabled" Value="False">
                             <Setter TargetName="Root" Property="Opacity" Value="0.4" />
                         </Trigger>
@@ -253,6 +300,35 @@
                         </Trigger>
                     </ControlTemplate.Triggers>
 
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    
+    
+    <Style TargetType="{x:Type controls:StateContentControl}">
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="{x:Type controls:StateContentControl}">
+                    <Grid>
+                        <ContentPresenter x:Name="DefaultPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        <ContentPresenter x:Name="ActivePresenter"
+                                          Content="{TemplateBinding ActiveContent}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                          Visibility="Collapsed"/>
+                    </Grid>
+
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsActive" Value="True">
+                            <Setter TargetName="DefaultPresenter" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="ActivePresenter"   Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
                 </ControlTemplate>
             </Setter.Value>
         </Setter>

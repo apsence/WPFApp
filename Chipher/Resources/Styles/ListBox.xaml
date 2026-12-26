@@ -1,6 +1,8 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:conv="clr-namespace:Chipher.Converters">
+                    xmlns:conv="clr-namespace:Chipher.Converters"
+                    xmlns:controls="clr-namespace:Chipher.Controls"
+                    xmlns:properties="clr-namespace:Chipher.Helpers.Properties">
     
     <ResourceDictionary.MergedDictionaries>
         <ResourceDictionary Source="/Chipher;component/Resources/Styles/ScrollBars.xaml" />
@@ -9,11 +11,22 @@
     <conv:BytesToImageConverter x:Key="BytesToImageConverter"/>
 
     <DataTemplate x:Key="PasswordRowDataTemplate">
-        <Grid VerticalAlignment="Center">
+        <Grid VerticalAlignment="Center"
+              properties:DoubleClickCommand.Command="{Binding DataContext.EditItemCommand,
+              RelativeSource={RelativeSource AncestorType=ListBox}}"
+              Background="Transparent">
+            
+            <Grid.InputBindings>
+                <MouseBinding MouseAction="LeftDoubleClick"
+                              Command="{Binding DataContext.EditItemCommand,
+                              RelativeSource={RelativeSource AncestorType=ListBox}}"
+                              CommandParameter="{Binding}"/>
+            </Grid.InputBindings>
+            
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="Auto" /> <!-- Иконка -->
                 <ColumnDefinition Width="*" />    <!-- Название и ссылка -->
-                <ColumnDefinition Width="1" />    <!-- Разделитель -->
+                <ColumnDefinition Width="Auto" />    <!-- Разделитель -->
                 <ColumnDefinition Width="Auto" /> <!-- Пароль -->
                 <ColumnDefinition Width="Auto" /> <!-- Кнопки -->
             </Grid.ColumnDefinitions>
@@ -26,14 +39,27 @@
             </Border>
 
             <!-- Текст -->
-            <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                <TextBlock Text="{Binding SiteName}" FontSize="14" FontWeight="SemiBold"
-                           Foreground="{StaticResource TextPrimaryBrush}" />
-                <TextBlock Text="{Binding Url}" FontSize="12" Foreground="{StaticResource TextSecondaryBrush}" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left">
+                <controls:HighlightTextBlock
+                    SourceText="{Binding SiteName}"
+                    SearchQuery="{Binding DataContext.SearchQuery,
+                           RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    FontSize="14" FontWeight="SemiBold"
+                    Foreground="{StaticResource TextPrimaryBrush}"
+                    HighlightBrush="{StaticResource AccentBrush}"
+                    properties:TextBlockSelection.IsEnabled="True"/>
+
+                <controls:HighlightTextBlock
+                    SourceText="{Binding Url}"
+                    SearchQuery="{Binding DataContext.SearchQuery,
+                           RelativeSource={RelativeSource AncestorType=UserControl}}"
+                    FontSize="12" Foreground="{StaticResource TextSecondaryBrush}"
+                    HighlightBrush="{StaticResource AccentBrush}"
+                    properties:TextBlockSelection.IsEnabled="True"/>
             </StackPanel>
 
             <!-- Вертикальный разделитель -->
-            <Rectangle Grid.Column="2" Fill="{StaticResource AccentBrush}" Margin="15,5" />
+            <Rectangle Grid.Column="2" Fill="{StaticResource AccentBrush}" Width="1" VerticalAlignment="Stretch"/>
 
             <!-- Пароль: точки или реальный -->
             <TextBlock Grid.Column="3"
@@ -45,17 +71,17 @@
 
             <!-- Кнопки действий -->
             <StackPanel Grid.Column="4" Orientation="Horizontal" VerticalAlignment="Center">
-                <Button Style="{StaticResource IconButtonStyle}"
-                        Command="{Binding DataContext.TogglePasswordCommand,
-                                      RelativeSource={RelativeSource AncestorType=ListBox}}"
-                        CommandParameter="{Binding}">
-                    
-                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/hideEye.png"
-                           Stretch="Uniform"
-                           Width="20"
-                           Height="20"></Image>
-                    
-                </Button>
+                <!-- <Button Style="{StaticResource IconButtonStyle}" -->
+                <!--         Command="{Binding DataContext.TogglePasswordCommand, -->
+                <!--                       RelativeSource={RelativeSource AncestorType=ListBox}}" -->
+                <!--         CommandParameter="{Binding}"> -->
+                <!--      -->
+                <!--     <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/hideEye.png" -->
+                <!--            Stretch="Uniform" -->
+                <!--            Width="20" -->
+                <!--            Height="20"></Image> -->
+                <!--      -->
+                <!-- </Button> -->
 
                 <Button Style="{StaticResource IconButtonStyle}" Margin="5,0"
                         Command="{Binding DataContext.ToggleFavoriteCommand,
@@ -75,6 +101,18 @@
                         CommandParameter="{Binding}">
                     
                     <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/penLightGray.png"
+                           Stretch="Uniform"
+                           Width="20"
+                           Height="20"></Image>
+                    
+                </Button>
+                
+                <Button Style="{StaticResource IconButtonStyle}"
+                        Command="{Binding DataContext.DeleteItemCommand,
+                                      RelativeSource={RelativeSource AncestorType=ListBox}}"
+                        CommandParameter="{Binding}">
+                    
+                    <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/delete.png"
                            Stretch="Uniform"
                            Width="20"
                            Height="20"></Image>

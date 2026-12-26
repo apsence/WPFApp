@@ -29,6 +29,7 @@ bld/
 [Ll]ogs/
 obj/
 bin/
+.idea/
 
 # --- Кэш и настройки Visual Studio ---
 .vs/

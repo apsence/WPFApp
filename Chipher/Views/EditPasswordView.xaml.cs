@@ -14,6 +14,8 @@ public partial class EditPasswordView : Window
     private readonly VaultItemValidator _validator = new();
     private byte[]? _selectedIconBytes;
     private readonly int? _editingItemId = null;
+    
+    private readonly VaultRepository _repo = new VaultRepository();
     public EditPasswordView(VaultItem? itemToEdit = null)
     {
         InitializeComponent();
@@ -132,57 +134,21 @@ public partial class EditPasswordView : Window
 
         // 4. ШИФРУЕМ ПАРОЛЬ И БЕРЕМ ID ПОЛЬЗОВАТЕЛЯ
         string encryptedPassword = CryptoService.EncryptVaultPassword(input.Password, AuthService.CurrentEncryptionKey);
-        int currentUserId = AuthService.CurrentUserId;
 
         // 5. Сохраняем в БД
         try
         {
-            using var connection = DatabaseService.GetConnection();
-            using var command = connection.CreateCommand();
-
-            if (_editingItemId == null)
-            {
-                // === ДОБАВЛЕНИЕ (INSERT) ===
-                command.CommandText = """
-                    INSERT INTO VaultItems (UserId, SiteName, Url, Login, PasswordEncrypted, Icon, IsFavorite, CreatedAt, UpdatedAt)
-                    VALUES (@userId, @siteName, @url, @login, @pwd, @icon, @fav, @now, @now);
-                    """;
-                command.Parameters.AddWithValue("@now", DateTime.UtcNow.ToString("O"));
-            }
-            else
-            {
-                // === РЕДАКТИРОВАНИЕ (UPDATE) ===
-                command.CommandText = """
-                    UPDATE VaultItems 
-                    SET SiteName = @siteName, 
-                        Url = @url, 
-                        Login = @login, 
-                        PasswordEncrypted = @pwd, 
-                        Icon = @icon, 
-                        IsFavorite = @fav, 
-                        UpdatedAt = @now
-                    WHERE Id = @id AND UserId = @userId;
-                    """;
-                command.Parameters.AddWithValue("@id", _editingItemId.Value);
-                command.Parameters.AddWithValue("@now", DateTime.UtcNow.ToString("O"));
-            }
-
-            // Общие параметры для обоих запросов
-            command.Parameters.AddWithValue("@userId", currentUserId);
-            command.Parameters.AddWithValue("@siteName", input.SiteName);
-            command.Parameters.AddWithValue("@url", input.Url);
-            command.Parameters.AddWithValue("@login", input.Login);
-            command.Parameters.AddWithValue("@pwd", encryptedPassword);
-            command.Parameters.AddWithValue("@icon", (object?)input.IconBytes ?? DBNull.Value);
-            command.Parameters.AddWithValue("@fav", input.IsFavorite ? 1 : 0);
-
-            command.ExecuteNonQuery();
-
-            DialogResult = true; // Закрываем окно
+            _repo.Save(input, AuthService.CurrentUserId, encryptedPassword, _editingItemId);
+            DialogResult = true;
         }
         catch (Exception ex)
         {
             MessageBox.Show($"Ошибка при сохранении:\n{ex.Message}", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
         }
+    }
+
+    private void CloseButton_OnClick(object sender, RoutedEventArgs e)
+    {
+        this.Close();
     }
 }

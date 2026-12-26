@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="i1bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FA8FF"/>
+      <stop offset="1" stop-color="#3460D6"/>
+    </linearGradient>
+    <linearGradient id="i1hi" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="0.6" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Щит -->
+  <path d="M64 10 C82 20 102 25 114 27 C114 70 100 100 64 118 C28 100 14 70 14 27 C26 25 46 20 64 10 Z"
+        fill="url(#i1bg)"/>
+
+  <!-- Блик слева-сверху -->
+  <path d="M64 10 C46 20 26 25 14 27 C14 45 17 61 24 75 C40 66 56 60 64 48 C68 38 68 24 64 10 Z"
+        fill="url(#i1hi)"/>
+
+  <!-- Замочная скважина -->
+  <circle cx="64" cy="52" r="14" fill="#FFFFFF"/>
+  <rect x="56" y="56" width="16" height="32" rx="8" fill="#FFFFFF"/>
+</svg>

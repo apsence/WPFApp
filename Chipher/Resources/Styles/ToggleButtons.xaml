@@ -1,0 +1,135 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:Chipher.Controls">
+    <Style x:Key="MidnightToggleSwitchStyle" TargetType="ToggleButton">
+    <Setter Property="Width" Value="42"/>
+    <Setter Property="Height" Value="24"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Background" Value="{DynamicResource MidnightSecondaryBlueBrush}"/>
+    <Setter Property="BorderBrush" Value="{DynamicResource MidnightTertiaryBlueBrush}"/>
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="ToggleButton">
+                <Grid>
+                    <!-- Дорожка переключателя -->
+                    <Border x:Name="Track"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="12"/>
+
+                    <!-- Ползунок -->
+                    <Ellipse x:Name="Thumb"
+                             Width="18"
+                             Height="18"
+                             Fill="#E8EAF0"
+                             HorizontalAlignment="Left"
+                             Margin="3">
+                        <Ellipse.RenderTransform>
+                            <TranslateTransform X="0"/>
+                        </Ellipse.RenderTransform>
+                    </Ellipse>
+                </Grid>
+
+                <ControlTemplate.Triggers>
+                    <!-- Включён -->
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="Track"
+                                Property="Background"
+                                Value="{DynamicResource AccentBrush}"/>
+                        <Setter TargetName="Track"
+                                Property="BorderBrush"
+                                Value="{DynamicResource MidnightAccentBlueBrush}"/>
+                        <Setter TargetName="Thumb"
+                                Property="RenderTransform">
+                            <Setter.Value>
+                                <TranslateTransform X="18"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+
+                    <!-- Наведение -->
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Track"
+                                Property="BorderBrush"
+                                Value="#454A60"/>
+                    </Trigger>
+
+                    <!-- Нажатие -->
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Thumb"
+                                Property="Opacity"
+                                Value="0.8"/>
+                    </Trigger>
+
+                    <!-- Недоступен -->
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+    
+    
+<Style x:Key="MidnightSegmentedToggleStyle" TargetType="controls:SegmentedRadioButton">
+    <Setter Property="Foreground" Value="#B8BAC8"/>
+    <Setter Property="FontSize" Value="11"/>
+    <Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="HorizontalContentAlignment" Value="Center"/>
+    <Setter Property="VerticalContentAlignment" Value="Center"/>
+    <Setter Property="Background" Value="{StaticResource MidnightSecondaryBlueBrush}"/>
+    <Setter Property="CornerRadius" Value="13"/>
+
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="controls:SegmentedRadioButton">
+                <Border x:Name="Segment"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        SnapsToDevicePixels="True">
+                    <ContentPresenter HorizontalAlignment="Center"
+                                      VerticalAlignment="Center"/>
+                </Border>
+
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="Segment" Property="Background" Value="#287FEA"/>
+                        <Setter Property="Foreground" Value="White"/>
+                        <Setter TargetName="Segment" Property="Effect">
+                            <Setter.Value>
+                                <DropShadowEffect Color="#287FEA"
+                                                  BlurRadius="8"
+                                                  ShadowDepth="0"
+                                                  Opacity="0.6"/>
+                            </Setter.Value>
+                        </Setter>
+                    </Trigger>
+
+                    <MultiTrigger>
+                        <MultiTrigger.Conditions>
+                            <Condition Property="IsMouseOver" Value="True"/>
+                            <Condition Property="IsChecked" Value="False"/>
+                        </MultiTrigger.Conditions>
+                        <Setter Property="Foreground" Value="#FFFFFF"/>
+                    </MultiTrigger>
+
+                    <Trigger Property="IsPressed" Value="True">
+                        <Setter TargetName="Segment" Property="Opacity" Value="0.85"/>
+                    </Trigger>
+
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter Property="Opacity" Value="0.4"/>
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+
+    
+</ResourceDictionary>
+

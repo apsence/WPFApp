@@ -5,6 +5,7 @@ using ValidationResult = FluentValidation.Results.ValidationResult;
 using System.Security.Cryptography;
 using System.Windows.Input;
 using Chipher.Data;
+using Chipher.Resources;
 using Chipher.Services;
 using Chipher.Services.Cheats;
 using Microsoft.Data.Sqlite;
@@ -40,6 +41,7 @@ public partial class LoginView
     public LoginView()
     {
         InitializeComponent();
+        ApplySavedSettings();
 
         _validationFields = new[]
         {
@@ -65,6 +67,23 @@ public partial class LoginView
         };
     }
 
+    private void ApplySavedSettings()
+    {
+        var s = SettingsService.Current;
+        if (s.RememberEmail && !string.IsNullOrWhiteSpace(s.LastEmail))
+        {
+            EmailBox.Text = s.LastEmail;
+            RememberCheckBox.IsChecked = true;
+
+            // после загрузки окна — фокус сразу в пароль, чтобы не таб-таб
+            Loaded += (_, _) => PasswordInput.Focus();
+        }
+        else
+        {
+            Loaded += (_, _) => EmailBox.Focus();
+        }
+    }
+    
     private static string? FirstError(ValidationResult result)
     {
         return result.IsValid ? null : result.Errors[0].ErrorMessage;
@@ -202,6 +221,20 @@ public partial class LoginView
                         // Сохраняем сессию
                         AuthService.SetSession(userId, encryptionKey);
 
+                        // Если бокс "Запомнить меня" активен сохраняем Email чтобы подставить его следующий раз
+                        var s = SettingsService.Current;
+                        if (RememberCheckBox.IsChecked == true && !string.IsNullOrWhiteSpace(EmailBox.Text))
+                        {
+                            s.RememberEmail = true;
+                            s.LastEmail = EmailBox.Text.Trim();
+                        }
+                        else
+                        {
+                            s.RememberEmail = false;
+                            s.LastEmail = null;
+                        }
+                        SettingsService.Save();
+                        
                         DialogResult = true;
                     }
                 }

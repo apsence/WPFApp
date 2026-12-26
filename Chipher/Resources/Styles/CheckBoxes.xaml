@@ -5,86 +5,94 @@
         <ResourceDictionary Source="/Chipher;component/Resources/Colors.xaml" />
     </ResourceDictionary.MergedDictionaries>
 
-    <Style x:Key="DarkCheckBoxStyle" TargetType="CheckBox">
-        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Cursor" Value="Hand" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Padding" Value="0" />
+<Style x:Key="CheckBoxBase" TargetType="CheckBox">
+    <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="0" />
 
-        <Setter Property="Template">
-            <Setter.Value>
-                <ControlTemplate TargetType="CheckBox">
-                    <Grid Background="Transparent">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
+    <Setter Property="Template">
+        <Setter.Value>
+            <ControlTemplate TargetType="CheckBox">
+                <Grid Background="Transparent">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
 
-                        <!-- Квадратик с галочкой -->
-                        <Border x:Name="Box"
-                                Grid.Column="0"
-                                Width="18" Height="18"
-                                Background="{StaticResource SidebarBrush}"
-                                BorderBrush="{StaticResource BorderBrush}"
-                                BorderThickness="1"
-                                CornerRadius="3"
-                                VerticalAlignment="Center">
+                    <Border x:Name="Box"
+                            Grid.Column="0"
+                            Width="18" Height="18"
+                            Background="{DynamicResource CheckBoxBoxBackground}"
+                            BorderBrush="{DynamicResource CheckBoxBoxBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="3"
+                            VerticalAlignment="Center">
 
-                            <!-- Галочка: видна только когда IsChecked -->
-                            <Path x:Name="CheckMark"
-                                  Data="M 0,5 L 4,9 L 11,1"
-                                  Stroke="{StaticResource TextPrimaryBrush}"
-                                  StrokeThickness="2"
-                                  StrokeStartLineCap="Round"
-                                  StrokeEndLineCap="Round"
-                                  StrokeLineJoin="Round"
-                                  HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"
-                                  Visibility="Collapsed" />
-                        </Border>
+                        <Path x:Name="CheckMark"
+                              Data="M 0,5 L 4,9 L 11,1"
+                              Stroke="{DynamicResource CheckBoxCheckMarkBrush}"
+                              StrokeThickness="2"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              StrokeLineJoin="Round"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"
+                              Visibility="Collapsed" />
+                    </Border>
 
-                        <!-- Текст рядом -->
-                        <ContentPresenter Grid.Column="1"
-                                          Margin="6,0,0,0"
-                                          VerticalAlignment="Center"
-                                          RecognizesAccessKey="True" />
-                    </Grid>
+                    <ContentPresenter Grid.Column="1"
+                                      Margin="6,0,0,0"
+                                      VerticalAlignment="Center"
+                                      RecognizesAccessKey="True" />
+                </Grid>
 
-                    <ControlTemplate.Triggers>
-                        <!-- Отмечено -->
-                        <Trigger Property="IsChecked" Value="True">
-                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                            <Setter TargetName="Box" Property="Background" Value="{StaticResource AccentBrush}" />
-                        </Trigger>
+                <ControlTemplate.Triggers>
+                    <Trigger Property="IsChecked" Value="True">
+                        <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CheckBoxCheckedBrush}" />
+                        <Setter TargetName="Box" Property="Background" Value="{DynamicResource CheckBoxCheckedBrush}" />
+                    </Trigger>
 
-                        <!-- Наведение -->
-                        <Trigger Property="IsMouseOver" Value="True">
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                        </Trigger>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CheckBoxHoverBorderBrush}" />
+                    </Trigger>
 
-                        <!-- Фокус с клавиатуры -->
-                        <Trigger Property="IsKeyboardFocused" Value="True">
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                        </Trigger>
+                    <Trigger Property="IsKeyboardFocused" Value="True">
+                        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CheckBoxHoverBorderBrush}" />
+                    </Trigger>
 
-                        <!-- Недоступен -->
-                        <Trigger Property="IsEnabled" Value="False">
-                            <Setter TargetName="Box" Property="Opacity" Value="0.4" />
-                            <Setter Property="Opacity" Value="0.6" />
-                        </Trigger>
+                    <Trigger Property="IsEnabled" Value="False">
+                        <Setter TargetName="Box" Property="Opacity" Value="0.4" />
+                        <Setter Property="Opacity" Value="0.6" />
+                    </Trigger>
 
-                        <!-- Indeterminate (если IsThreeState=True) -->
-                        <Trigger Property="IsChecked" Value="{x:Null}">
-                            <Setter TargetName="CheckMark" Property="Data" Value="M 2,9 L 16,9" />
-                            <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
-                            <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource AccentBrush}" />
-                        </Trigger>
-                    </ControlTemplate.Triggers>
-                </ControlTemplate>
-            </Setter.Value>
-        </Setter>
+                    <Trigger Property="IsChecked" Value="{x:Null}">
+                        <Setter TargetName="CheckMark" Property="Data" Value="M 2,9 L 16,9" />
+                        <Setter TargetName="CheckMark" Property="Visibility" Value="Visible" />
+                        <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource CheckBoxHoverBorderBrush}" />
+                    </Trigger>
+                </ControlTemplate.Triggers>
+            </ControlTemplate>
+        </Setter.Value>
+    </Setter>
+</Style>
+    
+    <Style x:Key="DarkCheckBoxStyle" TargetType="CheckBox"
+           BasedOn="{StaticResource CheckBoxBase}">
+        <Style.Resources>
+            <!-- Фон квадратика (unchecked) -->
+            <SolidColorBrush x:Key="CheckBoxBoxBackground"    Color="#1E1E1E" />
+            <!-- Рамка квадратика -->
+            <SolidColorBrush x:Key="CheckBoxBoxBorderBrush"   Color="#3F3F3F" />
+            <!-- Рамка при наведении/фокусе/indeterminate -->
+            <SolidColorBrush x:Key="CheckBoxHoverBorderBrush" Color="{StaticResource AccentDefaultColor}" />
+            <!-- Фон+рамка в checked -->
+            <SolidColorBrush x:Key="CheckBoxCheckedBrush"     Color="{StaticResource AccentDefaultColor}" />
+            <!-- Галочка -->
+            <SolidColorBrush x:Key="CheckBoxCheckMarkBrush"   Color="#FFFFFF" />
+        </Style.Resources>
     </Style>
 
 </ResourceDictionary>

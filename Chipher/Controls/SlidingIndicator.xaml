@@ -1,0 +1,29 @@
+﻿<UserControl x:Class="Chipher.Controls.SlidingIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid IsHitTestVisible="False">
+        <Border x:Name="Pill"
+                Background="{DynamicResource AccentTertiaryBrush}"
+                Opacity="0.1"
+                CornerRadius="8 0 0 8"
+                VerticalAlignment="Top"
+                HorizontalAlignment="Stretch"
+                Height="38">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="PillTransform" Y="0"/>
+            </Border.RenderTransform>
+        </Border>
+
+        <Border x:Name="Bar"
+                Width="3"
+                Height="24"
+                Background="{DynamicResource AccentBrush}"
+                CornerRadius="2"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top">
+            <Border.RenderTransform>
+                <TranslateTransform x:Name="BarTransform" Y="7"/>
+            </Border.RenderTransform>
+        </Border>
+    </Grid>
+</UserControl>

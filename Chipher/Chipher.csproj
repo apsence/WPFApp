@@ -39,13 +39,37 @@
         <None Remove="Resources\Images\UI\starGrey.png" />
         <Resource Include="Resources\Images\UI\starGrey.png" />
         <None Remove="Resources\Images\Фон.png" />
-        <Resource Include="Resources\Images\Фон.png" />
+        <Resource Include="Resources\Images\Window\app.ico" />
         <None Remove="Resources\Images\UI\settingsGrey.png" />
         <Resource Include="Resources\Images\UI\settingsGrey.png" />
         <None Remove="Resources\Images\UI\userGrey.png" />
         <Resource Include="Resources\Images\UI\userGrey.png" />
         <None Remove="Resources\Images\UI\hideEye.png" />
         <Resource Include="Resources\Images\UI\hideEye.png" />
+        <None Remove="Resources\Images\app.ico" />
+        <None Remove="Resources\Images\UI\delete.png" />
+        <None Remove="Resources\Images\UI\app.png" />
+        <Resource Include="Resources\Images\UI\app.png" />
+        <None Remove="Resources\Images\UI\sync.png" />
+        <Resource Include="Resources\Images\UI\sync.png" />
+        <None Remove="Resources\Images\UI\security.png" />
+        <Resource Include="Resources\Images\UI\security.png" />
+        <None Remove="Resources\Images\UI\info.png" />
+        <Resource Include="Resources\Images\UI\info.png" />
+        <None Remove="Resources\Images\UI\refresh.png" />
+        <Resource Include="Resources\Images\UI\refresh.png" />
+        <None Remove="Resources\appinfo.json" />
+        <Resource Include="Resources\appinfo.json" />
+        <None Remove="Resources\Images\UI\star.png" />
+        <Resource Include="Resources\Images\UI\star.png" />
+        <None Remove="Resources\Images\UI\settings2.png" />
+        <Resource Include="Resources\Images\UI\settings2.png" />
+        <None Remove="Resources\Images\UI\padlock2.png" />
+        <Resource Include="Resources\Images\UI\padlock2.png" />
+        <None Remove="Resources\Images\UI\folder2.png" />
+        <Resource Include="Resources\Images\UI\folder2.png" />
+        <None Remove="Resources\Images\UI\input2.png" />
+        <Resource Include="Resources\Images\UI\input.png" />
     </ItemGroup>
 
     <ItemGroup>
@@ -60,6 +84,16 @@
       </Compile>
     </ItemGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\Chipher.Logging\Chipher.Logging.csproj" />
+    </ItemGroup>
 
+    <ItemGroup>
+      <Resource Include="Resources\Images\UI\delete.png" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Resource Include="Resources\Images\UI\settings.png" />
+    </ItemGroup>
 
 </Project>

@@ -15,22 +15,41 @@ public partial class TitleBar : UserControl
         {
             if (ParentWindow is LoginView)
                 MaximizeWindowButton.IsEnabled = false;
+
+            if (ParentWindow is EditPasswordView)
+            {
+                MaximizeWindowButton.IsEnabled = false;
+                Title.Visibility = Visibility.Collapsed;
+            }
+            
         };
     }
 
     /// <summary>Окно, в котором лежит этот TitleBar. null — если ещё не в дереве.</summary>
     private Window? ParentWindow => Window.GetWindow(this);
 
-    private void TitleBar_DragMove(object sender, MouseButtonEventArgs e)
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
-        if (e.ButtonState != MouseButtonState.Pressed) return;
         if (ParentWindow is not { } window) return;
 
-        // DragMove на maximized окне работает криво — сначала восстанавливаем.
-        if (window.WindowState == WindowState.Maximized)
-            window.WindowState = WindowState.Normal;
+        if (e.ClickCount == 2)
+        {
+            if (ParentWindow is EditPasswordView || ParentWindow is LoginView) return;
+            
+            window.WindowState = window.WindowState == WindowState.Maximized
+                ? WindowState.Normal
+                : WindowState.Maximized;
 
-        window.DragMove();
+            e.Handled = true;
+            return;
+        }
+
+        if (e.ClickCount == 1)
+        {
+            if(window.WindowState == WindowState.Maximized) return;
+            
+            window.DragMove();
+        }
     }
 
     private void MinimizeWindow(object sender, RoutedEventArgs e)

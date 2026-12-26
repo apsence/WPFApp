@@ -1,11 +1,15 @@
 ﻿using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
+using Chipher.Logging;
 
 namespace Chipher.NativeHost;
 
 internal static class Program
 {
+    private static readonly FileLogger Log = Logs.For("nativehost");
+    
+    private static readonly Encoding Utf8NoBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
     
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -16,20 +20,21 @@ internal static class Program
 
     private static int Main()
     {
+        Log.Info("Nativehost started", FileLogger.LogStyle.Section);
         try
         {
             // 1. Читаем сообщение от Chrome (stdin)
             var requestJson = ReadMessage();
             if (string.IsNullOrWhiteSpace(requestJson))
             {
-                SendMessage(JsonSerializer.Serialize(new { error = "empty request" }));
+                SendMessage(JsonSerializer.Serialize(new { error = "Ошибка расширения. Перезагрузите расширение." }));
                 return 0;
             }
 
             var req = JsonSerializer.Deserialize<Request>(requestJson, JsonOptions);
             if (req?.Domain is null)
             {
-                SendMessage(JsonSerializer.Serialize(new { error = "no domain" }));
+                SendMessage(JsonSerializer.Serialize(new { error = "Не удалось определить сайт" }));
                 return 0;
             }
 
@@ -46,30 +51,52 @@ internal static class Program
             return 0;
         }
     }
-    
+
     private static string QueryChipher(string domain)
     {
+        Log.Info($"Query for {domain}");
         try
         {
             using var pipe = new NamedPipeClientStream(".", PipeName,
                 PipeDirection.InOut, PipeOptions.None, System.Security.Principal.TokenImpersonationLevel.None);
-            pipe.Connect(2000); // мс
+            Log.Info("Сonnecting...");
+            pipe.Connect(2000);
+            Log.Info("Сonnected");
 
-            using var writer = new StreamWriter(pipe, Encoding.UTF8) { AutoFlush = true };
-            using var reader = new StreamReader(pipe, Encoding.UTF8);
-
+            using var writer = new StreamWriter(pipe, Utf8NoBom, bufferSize: 1024, leaveOpen: true) { AutoFlush = true };
+            using var reader = new StreamReader(pipe, Utf8NoBom, detectEncodingFromByteOrderMarks: false, bufferSize: 1024, leaveOpen: true);
+            
             writer.WriteLine(JsonSerializer.Serialize(new { domain }));
+            
             var line = reader.ReadLine();
+            Log.Info($"Got: {line}");
 
-            return line ?? JsonSerializer.Serialize(new { error = "no response from Chipher" });
+            if (string.IsNullOrWhiteSpace(line))
+            {
+                return JsonSerializer.Serialize(new { error = "Chipher не ответил" });
+            }
+
+            try
+            {
+                using var _ = JsonDocument.Parse(line);   // проверить, что это JSON
+            }
+            catch
+            {
+                Log.Warn($"Chipher returned non-JSON: {line}");
+                return JsonSerializer.Serialize(new { error = "Chipher вернул некорректный ответ" });
+            }
+
+            return line;
         }
         catch (TimeoutException)
         {
-            return JsonSerializer.Serialize(new { error = "Chipher не запущен или не выполнен вход" });
+            Log.Error("TIMEOUT in Connect");
+            return JsonSerializer.Serialize(new { error = "Превышено время ожидания" });
         }
         catch (Exception ex)
         {
-            return JsonSerializer.Serialize(new { error = $"pipe: {ex.Message}" });
+            Log.Error($"EXCEPTION: {ex}");
+            return JsonSerializer.Serialize(new { error = "Не удалось связаться с Chipher" });
         }
     }
 

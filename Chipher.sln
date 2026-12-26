@@ -4,6 +4,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipher", "Chipher\Chipher.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipher.NativeHost", "Chipher.NativeHost\Chipher.NativeHost.csproj", "{8B778188-5E5B-4530-A703-138627B1170B}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Chipher.Logging", "Chipher.Logging\Chipher.Logging.csproj", "{9D8E7CAC-5E83-4DF6-9043-5104FDE1EE7E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -18,5 +20,9 @@ Global
 		{8B778188-5E5B-4530-A703-138627B1170B}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{8B778188-5E5B-4530-A703-138627B1170B}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{8B778188-5E5B-4530-A703-138627B1170B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9D8E7CAC-5E83-4DF6-9043-5104FDE1EE7E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9D8E7CAC-5E83-4DF6-9043-5104FDE1EE7E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9D8E7CAC-5E83-4DF6-9043-5104FDE1EE7E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9D8E7CAC-5E83-4DF6-9043-5104FDE1EE7E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

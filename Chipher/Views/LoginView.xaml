@@ -5,9 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:properties="clr-namespace:Chipher.Helpers.Properties"
         xmlns:controls="clr-namespace:Chipher.Controls"
         xmlns:windowComponents="clr-namespace:Chipher.Resources.WindowComponents"
         xmlns:services="clr-namespace:Chipher.Services.UI"
+        Icon="pack://application:,,,/Resources/Images/Window/app.ico"
         mc:Ignorable="d"
         d:DesignHeight="350" d:DesignWidth="300"
 
@@ -42,7 +44,7 @@
     <Grid>
         <!-- Слой 1: фон + содержимое, обрезанные по скруглению -->
         <services:ClippedBorder CornerRadius="12"
-                                Background="{StaticResource WindowBackgroundBrush}">
+                                Background="{StaticResource MidnightBlueBrush}">
             <Grid>
                 <Grid.RowDefinitions>
                     <RowDefinition Height="35" />
@@ -54,6 +56,7 @@
                 <Grid Grid.Row="1">
 
                     <Border BorderBrush="{StaticResource BorderBrush}"
+                            Background="{StaticResource MidnightSecondaryBlueBrush}"
                             BorderThickness="1"
                             Padding="14"
                             CornerRadius="8"
@@ -122,7 +125,7 @@
                                 <!-- Email -->
                                 <Grid Grid.Row="0" Margin="0 0 0 5">
                                     <TextBox x:Name="EmailBox"
-                                             Style="{StaticResource DarkTextBoxStyle}"
+                                             Style="{StaticResource MidnightTextBoxStyle}"
                                              TextChanged="EmailBox_OnTextChanged"
                                              LostFocus="EmailBox_LostFocus" />
                                     <TextBlock x:Name="EmailPlaceholder"
@@ -134,8 +137,8 @@
                                 <controls:PasswordInput Grid.Row="1"
                                                         x:Name="PasswordInput"
                                                         Margin="0 0 0 5"
-                                                        PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
-                                                        TextBoxStyle="{StaticResource DarkTextBoxStyle}"
+                                                        PasswordBoxStyle="{StaticResource MidnightPasswordBoxStyle}"
+                                                        TextBoxStyle="{StaticResource MidnightTextBoxStyle}"
                                                         ToggleButtonStyle="{StaticResource IconButtonStyle}"
                                                         Placeholder="Пароль"
                                                         LostFocusOnInput="PasswordInput_LostFocus" />
@@ -144,8 +147,8 @@
                                 <controls:PasswordInput Grid.Row="2"
                                                         x:Name="ConfirmPasswordInput"
                                                         Visibility="Collapsed"
-                                                        PasswordBoxStyle="{StaticResource DarkPasswordBoxStyle}"
-                                                        TextBoxStyle="{StaticResource DarkTextBoxStyle}"
+                                                        PasswordBoxStyle="{StaticResource MidnightPasswordBoxStyle}"
+                                                        TextBoxStyle="{StaticResource MidnightTextBoxStyle}"
                                                         ToggleButtonStyle="{StaticResource IconButtonStyle}"
                                                         Placeholder="Подтверждение"
                                                         LostFocusOnInput="ConfirmPasswordInput_LostFocus" />

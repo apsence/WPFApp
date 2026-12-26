@@ -19,6 +19,20 @@ public class IconRowButton : Button
     public static readonly DependencyProperty IconContentProperty =
         DependencyProperty.Register(nameof(IconContent), typeof(object), typeof(IconRowButton),
             new PropertyMetadata(null));
+    
+    public static readonly DependencyProperty IsActiveProperty =
+        DependencyProperty.Register(nameof(IsActive), typeof(bool), typeof(IconRowButton),
+            new PropertyMetadata(false));
+
+    public static readonly DependencyProperty ActiveIconContentProperty =
+        DependencyProperty.Register(nameof(ActiveIconContent), typeof(object), typeof(IconRowButton),
+            new PropertyMetadata(null));
+    
+    public bool IsActive
+    {
+        get => (bool)GetValue(IsActiveProperty);
+        set => SetValue(IsActiveProperty, value);
+    }
 
     public ImageSource? IconSource
     {
@@ -36,5 +50,11 @@ public class IconRowButton : Button
     {
         get => GetValue(IconContentProperty);
         set => SetValue(IconContentProperty, value);
+    }
+
+    public object? ActiveIconContent
+    {
+        get => GetValue(ActiveIconContentProperty);
+        set => SetValue(ActiveIconContentProperty, value);
     }
 }

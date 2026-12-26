@@ -36,19 +36,85 @@ public class VaultRepository
                 CreatedAt         = DateTime.Parse(reader.GetString(8)),
                 UpdatedAt         = DateTime.Parse(reader.GetString(9)),
             });
-        }
+        }   
 
         return items;
     }
     
-    public void UpdateFavorite(int itemId, bool isFavorite)
+    /// <summary>
+    /// Сохраняет запись в БД: INSERT если <paramref name="editingItemId"/> = null,
+    /// UPDATE если id передан.
+    /// </summary>
+    /// <param name="input">Данные из формы (открытый пароль ещё не шифруется здесь).</param>
+    /// <param name="userId">Владелец записи (для INSERT и WHERE при UPDATE).</param>
+    /// <param name="encryptedPassword">Уже зашифрованный пароль.</param>
+    /// <param name="editingItemId">Id редактируемой записи или null для новой.</param>
+    public void Save(VaultItemInput input, int userId,
+                     string encryptedPassword, int? editingItemId = null)
     {
         using var connection = DatabaseService.GetConnection();
         using var command = connection.CreateCommand();
-        command.CommandText = "UPDATE VaultItems SET IsFavorite = @fav, UpdatedAt = @now WHERE Id = @id;";
+
+        if (editingItemId is null)
+        {
+            command.CommandText = """
+                INSERT INTO VaultItems
+                    (UserId, SiteName, Url, Login, PasswordEncrypted, Icon, IsFavorite, CreatedAt, UpdatedAt)
+                VALUES
+                    (@userId, @siteName, @url, @login, @pwd, @icon, @fav, @now, @now);
+                """;
+        }
+        else
+        {
+            command.CommandText = """
+                UPDATE VaultItems
+                SET SiteName          = @siteName,
+                    Url               = @url,
+                    Login             = @login,
+                    PasswordEncrypted = @pwd,
+                    Icon              = @icon,
+                    IsFavorite        = @fav,
+                    UpdatedAt         = @now
+                WHERE Id = @id AND UserId = @userId;
+                """;
+            command.Parameters.AddWithValue("@id", editingItemId.Value);
+        }
+
+        command.Parameters.AddWithValue("@userId",   userId);
+        command.Parameters.AddWithValue("@siteName", input.SiteName);
+        command.Parameters.AddWithValue("@url",      input.Url);
+        command.Parameters.AddWithValue("@login",    input.Login);
+        command.Parameters.AddWithValue("@pwd",      encryptedPassword);
+        command.Parameters.AddWithValue("@icon",     (object?)input.IconBytes ?? DBNull.Value);
+        command.Parameters.AddWithValue("@fav",      input.IsFavorite ? 1 : 0);
+        command.Parameters.AddWithValue("@now",      DateTime.UtcNow.ToString("O"));
+
+        command.ExecuteNonQuery();
+    }
+    
+    public void UpdateFavorite(int itemId, int userId, bool isFavorite)
+    {
+        using var connection = DatabaseService.GetConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = """
+                              UPDATE VaultItems
+                              SET IsFavorite = @fav, UpdatedAt = @now
+                              WHERE Id = @id AND UserId = @userId;
+                              """;
         command.Parameters.AddWithValue("@fav", isFavorite ? 1 : 0);
         command.Parameters.AddWithValue("@now", DateTime.UtcNow.ToString("O"));
         command.Parameters.AddWithValue("@id", itemId);
+        command.Parameters.AddWithValue("@userId", userId);
+        command.ExecuteNonQuery();
+    }
+    
+    public void Delete(int itemId, int userId)
+    {
+        using var connection = DatabaseService.GetConnection();
+        using var command = connection.CreateCommand();
+        command.CommandText = "DELETE FROM VaultItems WHERE Id = @id AND UserId = @userId;";
+        command.Parameters.AddWithValue("@id", itemId);
+        command.Parameters.AddWithValue("@userId", userId);
         command.ExecuteNonQuery();
     }
 

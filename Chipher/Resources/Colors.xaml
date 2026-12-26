@@ -18,15 +18,15 @@
     <SolidColorBrush x:Key="AccentTertiaryBrush" Color="{StaticResource AccentTertiaryColor}" />
 
     <!-- ─── Ночные цвета ─────────────────────────── -->
-    <Color x:Key="MidnightAccentBlueColor">#20212C</Color>
-    <Color x:Key="MidnightBlueColor">#191A23</Color>
-    <Color x:Key="MidnightSecondaryBlueColor">#171820</Color>
-    <Color x:Key="MidnightTertiaryBlueColor">#24252F</Color>
+    <Color x:Key="MidnightTertiaryBlueColor">#171923</Color>
+    <Color x:Key="MidnightSecondaryBlueColor">#1B1D28</Color>
+    <Color x:Key="MidnightBlueColor">#202330</Color>
+    <Color x:Key="MidnightAccentBlueColor">#262A39</Color>
 
-    <SolidColorBrush x:Key="MidnightAccentBlueBrush" Color="{StaticResource MidnightAccentBlueColor}" />
-    <SolidColorBrush x:Key="MidnightBlueBrush" Color="{StaticResource MidnightBlueColor}" />
-    <SolidColorBrush x:Key="MidnightSecondaryBlueBrush" Color="{StaticResource MidnightSecondaryBlueColor}" />
     <SolidColorBrush x:Key="MidnightTertiaryBlueBrush" Color="{StaticResource MidnightTertiaryBlueColor}" />
+    <SolidColorBrush x:Key="MidnightSecondaryBlueBrush" Color="{StaticResource MidnightSecondaryBlueColor}" />
+    <SolidColorBrush x:Key="MidnightBlueBrush" Color="{StaticResource MidnightBlueColor}" />
+    <SolidColorBrush x:Key="MidnightAccentBlueBrush" Color="{StaticResource MidnightAccentBlueColor}" />
 
     <!-- ─── Фоны окна (иерархия: темнее → светлее) ──────────── -->
     <SolidColorBrush x:Key="TitleBarBrush" Color="#171717" />  <!-- Header, caption -->
@@ -59,9 +59,14 @@
                      Color="{StaticResource PrimaryButtonBorderColor}" />
 
     <!-- ─── Danger (красные кнопки, закрытие) ───────────────── -->
+    <Color x:Key="DangerColor">#E82F28</Color>
     <Color x:Key="DangerHoverColor">#E81123</Color>
     <Color x:Key="DangerPressedColor">#A80000</Color>
 
+    <SolidColorBrush x:Key="DangerBrush"        Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerHoverBrush"   Color="{StaticResource DangerHoverColor}"/>
+    <SolidColorBrush x:Key="DangerPressedBrush" Color="{StaticResource DangerPressedColor}"/>
+    
     <!-- ─── Кисти для шаблона MainButtonStyle ──────────────── -->
     <SolidColorBrush x:Key="ButtonHoverBackground"
                      Color="{StaticResource PrimaryButtonHoverColor}" />

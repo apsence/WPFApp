@@ -3,13 +3,365 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-             mc:Ignorable="d"
-             d:DesignHeight="300" d:DesignWidth="300">
+             xmlns:controls="clr-namespace:Chipher.Controls"
+             xmlns:ui="clr-namespace:Chipher.Services.UI"
+             mc:Ignorable="d">
 
+    <!-- Корень -->
+    <Grid Background="{DynamicResource MidnightTertiaryBlueBrush}">
 
-    <Grid Background="{StaticResource ContentWindowBrush}">
-        <TextBlock Text="SettingsView" />
+    <Grid Margin="0 0 0 0">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Левая навигация -->
+        <Border Grid.Column="0"
+                BorderBrush="{DynamicResource BorderBrush}"
+                BorderThickness="0,0,1,0"
+                Padding="12,6,12,0">
+            <Grid>
+                <StackPanel>
+                    <controls:NavTabButton x:Name="ApplicationTab"
+                                           Style="{StaticResource SettingsNavTabStyle}"
+                                           GroupName="SettingsNavigation"
+                                           Tag="Application"
+                                           IsChecked="True"
+                                           Click="Category_Click">
+                        <controls:NavTabButton.IconContent>
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                   Width="18" Height="18" Stretch="Uniform"/>
+                        </controls:NavTabButton.IconContent>
+                        <controls:NavTabButton.Content>
+                            <TextBlock Text="Приложение" Margin="10,0,0,0"/>
+                        </controls:NavTabButton.Content>
+                    </controls:NavTabButton>
+
+                    <controls:NavTabButton x:Name="SecurityTab"
+                                           Style="{StaticResource SettingsNavTabStyle}"
+                                           GroupName="SettingsNavigation"
+                                           Tag="Application"
+                                           IsChecked="False"
+                                           Click="Category_Click">
+                        <controls:NavTabButton.IconContent>
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/security.png"
+                                   Width="18" Height="18" Stretch="Uniform"/>
+                        </controls:NavTabButton.IconContent>
+                        <controls:NavTabButton.Content>
+                            <TextBlock Text="Безопасность" Margin="10,0,0,0"/>
+                        </controls:NavTabButton.Content>
+                    </controls:NavTabButton>
+                    
+                    <controls:NavTabButton x:Name="AutofillTab"
+                                           Style="{StaticResource SettingsNavTabStyle}"
+                                           GroupName="SettingsNavigation"
+                                           Tag="Application"
+                                           IsChecked="False"
+                                           Click="Category_Click">
+                        <controls:NavTabButton.IconContent>
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/input.png"
+                                   Width="18" Height="18" Stretch="Uniform"/>
+                        </controls:NavTabButton.IconContent>
+                        <controls:NavTabButton.Content>
+                            <TextBlock Text="Автозаполнение" Margin="10,0,0,0"/>
+                        </controls:NavTabButton.Content>
+                    </controls:NavTabButton>
+
+                    <controls:NavTabButton x:Name="AboutTab"
+                                           Style="{StaticResource SettingsNavTabStyle}"
+                                           GroupName="SettingsNavigation"
+                                           Tag="Application"
+                                           IsChecked="False"
+                                           Click="Category_Click">
+                        <controls:NavTabButton.IconContent>
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/info.png"
+                                   Width="18" Height="18" Stretch="Uniform"/>
+                        </controls:NavTabButton.IconContent>
+                        <controls:NavTabButton.Content>
+                            <TextBlock Text="О приложении" Margin="10,0,0,0"/>
+                        </controls:NavTabButton.Content>
+                    </controls:NavTabButton>
+                    <controls:SlidingIndicator x:Name="SidebarIndicator"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Правая часть: скролл карточек + закреплённый футер -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer x:Name="SettingsScroll"
+                          Grid.Row="0"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled"
+                          Padding="0 6 0 0">
+                <StackPanel x:Name="SettingsStack" Margin="20,10,20,16">
+
+                    <!-- Карточка 1: Приложение -->
+                    <StackPanel Orientation="Vertical">
+                        
+                        <StackPanel Orientation="Horizontal" Margin="0 0 0 8">
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                   Width="26" Height="26" Stretch="Uniform"
+                                   Margin="0 0 10 0"/>
+                        
+                            <TextBlock FontSize="16"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Text="Приложение"></TextBlock>
+                        </StackPanel>
+                    
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Оформление"
+                                               Description="Выберите тему оформления приложения">
+                            <Border Background="#171820" BorderBrush="#2C2E3D" BorderThickness="1"
+                                    CornerRadius="15" Height="32">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SegmentedRadioButton Grid.Column="0" Content="White"
+                                                                   GroupName="ThemeSelector" Margin="0,0,1,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                    <controls:SegmentedRadioButton Grid.Column="1" Content="Midnight"
+                                                                   GroupName="ThemeSelector" IsChecked="True" Margin="1,0,0,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                </Grid>
+                            </Border>
+                        </controls:SettingsCard>
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Автозапуск с Windows"
+                                               Description="Запускать Chipher при входе в систему">
+                            <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}" IsChecked="True"/>
+                        </controls:SettingsCard>
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Запомнить Email на экране входа"
+                                               Description="Сохранить последний введенный email">
+                            <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}"/>
+                        </controls:SettingsCard>
+
+                        <Rectangle Fill="{StaticResource BorderBrush}" Stretch="Fill" Height="1" Margin="0 5 0 5"></Rectangle>
+                        
+                    <!-- Карточка 2: Безопасность -->
+                    <StackPanel Orientation="Horizontal" Margin="0 8 0 8">
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/security.png"
+                                   Width="26" Height="26" Stretch="Uniform"
+                                   Margin="0 0 10 0"/>
+                        
+                            <TextBlock FontSize="16"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Text="Безопасноть"></TextBlock>
+                    </StackPanel>
+                    
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Автоочистка буфера обмена"
+                                               Description="Через указанное время скопированный пароль будет удален из буфера обмена">
+                            <Border Background="#171820" BorderBrush="#2C2E3D" BorderThickness="1"
+                                    CornerRadius="15" Height="32">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SegmentedRadioButton Grid.Column="0" Content="White"
+                                                                   GroupName="ThemeSelector" Margin="0,0,1,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                    <controls:SegmentedRadioButton Grid.Column="1" Content="Midnight"
+                                                                   GroupName="ThemeSelector" IsChecked="True" Margin="1,0,0,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                </Grid>
+                            </Border>
+                        </controls:SettingsCard>
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Автоблокировка при бездействии"
+                                               Description="Требовать мастер-пароль после указанного времени без активности">
+                            <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}"/>
+                        </controls:SettingsCard>
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Смена мастер-пароля"
+                                               Description="Установите новый мастер-пароль для защиты хранилища">
+                            <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}"/>
+                        </controls:SettingsCard>
+                    
+                    <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                           Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                           Title="Запомнить Email на экране входа"
+                                           Description="Сохранить последний введенный email">
+                        <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}"/>
+                    </controls:SettingsCard>
+                    
+                    <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                           Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/folder2.png"
+                                           Title="Открыть папку логов"
+                                           Description="Показать папку с логами работы приложения">
+                        <Button Style="{StaticResource SecondaryButtonStyle}"
+                                Width="90"
+                                Height="30"
+                                Content="Открыть"></Button>
+                    </controls:SettingsCard>
+
+                        <Rectangle Fill="{StaticResource BorderBrush}" Stretch="Fill" Height="1" Margin="0 5 0 5"></Rectangle>
+
+                    <!-- Карточка 3: Автозаполнение -->
+                    <StackPanel Orientation="Horizontal" Margin="0 8 0 8">
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/input.png"
+                                   Width="26" Height="26" Stretch="Uniform"
+                                   Margin="0 0 10 0"/>
+                        
+                            <TextBlock FontSize="16"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Text="Автозаполнение"></TextBlock>
+                    </StackPanel>
+                    
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Автозаполнение в браузере"
+                                               Description="Использовать Chroome-расширение для автозаполнения паролей">
+                            <Border Background="#171820" BorderBrush="#2C2E3D" BorderThickness="1"
+                                    CornerRadius="15" Height="32">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SegmentedRadioButton Grid.Column="0" Content="White"
+                                                                   GroupName="ThemeSelector" Margin="0,0,1,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                    <controls:SegmentedRadioButton Grid.Column="1" Content="Midnight"
+                                                                   GroupName="ThemeSelector" IsChecked="True" Margin="1,0,0,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                </Grid>
+                            </Border>
+                        </controls:SettingsCard>
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Native Host"
+                                               Description="Требовать мастер-пароль после указанного времени без активности">
+                            <ToggleButton Style="{StaticResource MidnightToggleSwitchStyle}"/>
+                        </controls:SettingsCard>
+                    
+                        
+
+                        <Rectangle Fill="{StaticResource BorderBrush}" Stretch="Fill" Height="1" Margin="0 5 0 5"></Rectangle>
+                    <StackPanel Orientation="Horizontal" Margin="0 8 0 8">
+                            <Image Source="pack://application:,,,/Chipher;component/Resources/Images/UI/info.png"
+                                   Width="26" Height="26" Stretch="Uniform"
+                                   Margin="0 0 10 0"/>
+                        
+                            <TextBlock FontSize="16"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       FontWeight="SemiBold"
+                                       VerticalAlignment="Center"
+                                       Text="О приложении"></TextBlock>
+                    </StackPanel>
+                    
+                    
+                        <controls:SettingsCard Style="{StaticResource SettingsCardStyle}"
+                                               Icon="pack://application:,,,/Chipher;component/Resources/Images/UI/app.png"
+                                               Title="Автоочистка буфера обмена"
+                                               Description="Через указанное время скопированный пароль будет удален из буфера обмена">
+                            <Border Background="#171820" BorderBrush="#2C2E3D" BorderThickness="1"
+                                    CornerRadius="15" Height="32">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <controls:SegmentedRadioButton Grid.Column="0" Content="White"
+                                                                   GroupName="ThemeSelector" Margin="0,0,1,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                    <controls:SegmentedRadioButton Grid.Column="1" Content="Midnight"
+                                                                   GroupName="ThemeSelector" IsChecked="True" Margin="1,0,0,0"
+                                                                   Style="{StaticResource MidnightSegmentedToggleStyle}"
+                                                                   Width="55"
+                                                                   Height="25"/>
+                                </Grid>
+                            </Border>
+                        </controls:SettingsCard>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Закреплённый футер (вне скролла) -->
+            <Border Grid.Row="1"
+                    Margin="20,12,20,20"
+                    Background="{DynamicResource MidnightBlueBrush}"
+                    CornerRadius="10"
+                    Padding="12,8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    
+                    <StackPanel Orientation="Vertical">
+                        <TextBlock Text="Сброс настроек"
+                                   FontSize="13"
+                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                   FontWeight="SemiBold"
+                                   VerticalAlignment="Center"></TextBlock>
+                        
+                        <TextBlock Text="Сбросить все настройки приложения к значениям по умолчанию"
+                                   FontSize="12"
+                                   Foreground="{StaticResource TextSecondaryBrush}"
+                                   VerticalAlignment="Center"></TextBlock>
+                    </StackPanel>
+                    
+                    <Button Grid.Column="1"
+                            x:Name="ResetSettingsButton"
+                            Style="{StaticResource DangerDeleteButtonStyle}"
+                            Width="170"
+                            Height="30"
+                            Content="⚠ Сбросить настройки"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Click="ResetSettingsButton_OnClick">
+                    </Button>
+                </Grid>
+                
+                
+            </Border>
+        </Grid>
     </Grid>
+</Grid>
 
 
 </UserControl>

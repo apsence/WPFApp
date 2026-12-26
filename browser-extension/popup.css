@@ -1,0 +1,133 @@
+﻿:root {
+  --bg: #1E1E1E;
+  --bg-elev: #2A2A2A;
+  --bg-hover: #333333;
+  --border: #3F3F3F;
+  --text: #FFFFFF;
+  --text-secondary: #8A8A8A;
+  --accent: #5B8DEF;
+  --danger: #E05252;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  width: 300px;
+  background: var(--bg);
+  color: var(--text);
+  position: relative;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.header-logo { font-size: 16px; }
+.header-title { font-size: 13px; font-weight: 600; }
+
+.domain-bar {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin: 8px 12px 0;
+  padding: 4px 8px;
+  background: var(--bg-elev);
+  border-radius: 4px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.content {
+  padding: 10px 12px 12px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  background: var(--bg-elev);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.12s, border-color 0.12s;
+}
+.card:hover {
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+.card:active { opacity: 0.8; }
+
+.card-icon {
+  flex-shrink: 0;
+  width: 28px; height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.card-text { flex: 1; min-width: 0; }
+
+.card-site {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.card-login {
+  font-size: 11px;
+  color: var(--text-secondary);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.status {
+  font-size: 11px;
+  text-align: center;
+  padding: 6px 0;
+  min-height: 16px;
+  color: var(--text-secondary);
+}
+.status.error { color: var(--danger); }
+
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 30, 0.85);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+.loading-overlay.visible { display: flex; }
+
+.spinner {
+  width: 28px; height: 28px;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

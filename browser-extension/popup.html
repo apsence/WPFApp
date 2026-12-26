@@ -1,3 +1,29 @@
-<button id="fill" disabled>Заполнить</button>
-<div id="status"></div>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Chipher Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+
+<div class="header">
+  <span class="header-logo">🔒</span>
+  <span class="header-title">Chipher — автозаполнение</span>
+</div>
+
+<div class="domain-bar" id="domainBar" style="display:none;"></div>
+
+<div class="content">
+  <div class="list" id="list"></div>
+  <div class="status" id="status"></div>
+</div>
+
+<div class="loading-overlay" id="loading">
+  <div class="spinner"></div>
+</div>
+
 <script src="popup.js"></script>
+</body>
+</html>
+
